@@ -1,0 +1,17 @@
+# Nexio — Your Knowledge. Your Canvas. Your Intelligence.
+
+> Nexio unifies knowledge, creativity, presentations, and AI automation in one powerful workspace. Think freely, connect ideas, and turn complex workflows into intelligent systems.
+
+## Core Products & Capabilities
+
+- [Nexio Canvas](https://www.technexio.me/): Local-first infinite canvas combining docs, whiteboards, slide decks, and relational databases into a single interface.
+- [AI Diagram Studio](https://www.technexio.me/diagram-studio): Interactive architecture mapping, cloud infrastructure visualization, and AI-assisted diagram generation.
+- [AI Logging Sentinel](https://www.technexio.me/logging-sentinel): Real-time error detection, distributed trace visualization, and autonomous incident remediation.
+- [Documentation & Quickstart](https://www.technexio.me/docs): Installation guides, Docker self-hosting instructions, and local LLM integration setup.
+- [About Nexio](https://www.technexio.me/about): Mission, open source philosophy, and architecture overview.
+- [Security & Trust](https://www.technexio.me/security): Privacy commitments, zero-telemetry options, and self-hosted security.
+
+## Open Source & Community
+
+- GitHub: https://github.com/ezeslucky/nexio
+- License: Apache 2.0

@@ -54,6 +54,9 @@ export default function Footer() {
                 <form onSubmit={handleSubscribe} className="flex gap-2 max-w-sm">
                   <input
                     type="email"
+                    id="newsletter-email"
+                    name="email"
+                    aria-label="Developer email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="developer@company.com"
@@ -125,7 +128,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="#open-source" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/docs" className="hover:text-[#fafaf9] transition-colors">
                   Documentation &amp; SDK
                 </Link>
               </li>
@@ -140,17 +143,17 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <Link href="#open-source" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/docs#docker" className="hover:text-[#fafaf9] transition-colors">
                   Docker Deployment
                 </Link>
               </li>
               <li>
-                <Link href="#templates" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/docs#plugins" className="hover:text-[#fafaf9] transition-colors">
                   Plugin Architecture
                 </Link>
               </li>
               <li>
-                <Link href="#local-first" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/docs#local-first" className="hover:text-[#fafaf9] transition-colors">
                   Local CRDT Sync
                 </Link>
               </li>
@@ -164,27 +167,32 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2">
               <li>
-                <Link href="#about" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/about" className="hover:text-[#fafaf9] transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="#security" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/security" className="hover:text-[#fafaf9] transition-colors">
                   Security &amp; Privacy
                 </Link>
               </li>
               <li>
-                <Link href="#license" className="hover:text-[#fafaf9] transition-colors">
+                <a
+                  href="https://github.com/ezeslucky/nexio/blob/main/LICENSE"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#fafaf9] transition-colors"
+                >
                   Apache 2.0 License
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#terms" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/terms" className="hover:text-[#fafaf9] transition-colors">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="#privacy" className="hover:text-[#fafaf9] transition-colors">
+                <Link href="/privacy" className="hover:text-[#fafaf9] transition-colors">
                   Privacy Policy
                 </Link>
               </li>

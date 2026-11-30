@@ -74,11 +74,17 @@ export default function FAQSection() {
                   />
                 </button>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#a6a09b] leading-relaxed border-t border-[#292524]/60">
-                    {faq.a}
+                <div
+                  className={`grid transition-all duration-200 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#a6a09b] leading-relaxed border-t border-[#292524]/60">
+                      {faq.a}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

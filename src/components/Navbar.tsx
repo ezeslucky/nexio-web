@@ -299,7 +299,7 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
             </Link>
 
             <Link
-              href="#docs"
+              href="/docs"
               className="px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
             >
               Documentation
