@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   Sparkles,
   ArrowRight,
@@ -22,6 +23,8 @@ import {
   Tag,
   CircleDot,
   Terminal,
+  Copy,
+  Check,
 } from "lucide-react";
 import { useGithubStars } from "@/hooks/useGithubStars";
 
@@ -35,6 +38,7 @@ export default function Hero({ onOpenDemo }: HeroProps) {
   const [zoomLevel, setZoomLevel] = useState(100);
   const [selectedNode, setSelectedNode] = useState<string | null>("ai-node");
   const [aiPromptInput, setAiPromptInput] = useState("Synthesize research into slide deck & run triage automation");
+  const [copiedCli, setCopiedCli] = useState(false);
 
   return (
     <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 overflow-hidden bg-[#0c0a09]">
@@ -66,66 +70,113 @@ export default function Hero({ onOpenDemo }: HeroProps) {
           </Link>
 
           {/* Eyebrow */}
-          <div className="text-[11px] sm:text-xs md:text-sm font-mono tracking-widest text-indigo-400 uppercase font-semibold mb-4 flex items-center gap-2">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-[11px] sm:text-xs md:text-sm font-mono tracking-widest text-indigo-400 uppercase font-semibold mb-4 flex items-center gap-2"
+          >
             <span className="w-4 h-px bg-indigo-500/50" />
             THE NEXT-GENERATION WORKSPACE
             <span className="w-4 h-px bg-indigo-500/50" />
-          </div>
+          </motion.div>
 
-          {/* Main Headline */}
-          <h1 className="max-w-4xl text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#fafaf9] leading-[1.12] mb-6 px-2">
+          {/* Main Headline with Memorable-style Instrument Serif Italic Accent */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-4xl text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-[-0.035em] text-[#fafaf9] leading-[1.08] mb-6 px-2"
+          >
             Your entire world of work.{" "}
-            <span className="text-gradient-violet block sm:inline">
-              One infinite canvas.
+            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8] block sm:inline">
+              One procedural canvas.
             </span>
-          </h1>
+          </motion.h1>
 
           {/* Supporting Text */}
-          <p className="max-w-2xl text-base sm:text-lg md:text-xl text-[#a6a09b] leading-relaxed mb-8 font-normal">
-            Nexio unifies knowledge, creativity, presentations, and AI automation in one powerful workspace. Think freely, connect ideas, and turn complex workflows into intelligent systems.
-          </p>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl text-base sm:text-lg md:text-xl text-zinc-400 leading-relaxed mb-6 font-normal"
+          >
+            Nexio unifies knowledge, infinite canvases, and procedural AI memory in one powerful developer-first workspace. Stop re-deriving plans—run deterministically.
+          </motion.p>
+
+          {/* 1-Click Install Command Pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="flex items-center gap-2 mb-8 px-4 py-2 rounded-xl bg-zinc-950/90 border border-white/15 backdrop-blur-xl shadow-lg"
+          >
+            <span className="text-zinc-500 font-mono text-xs">$</span>
+            <code className="font-mono text-xs text-[#38bdf8]">curl -fsSL https://get.technexio.me | sh</code>
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText("curl -fsSL https://get.technexio.me | sh");
+                setCopiedCli(true);
+                setTimeout(() => setCopiedCli(false), 2000);
+              }}
+              className="p-1 rounded hover:bg-white/10 text-zinc-400 hover:text-white transition-colors ml-1"
+              title="Copy install command"
+            >
+              {copiedCli ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            </button>
+          </motion.div>
 
           {/* CTA Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-6"
+          >
             <a
               href="https://app.technexio.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40 transition-all transform active:scale-98"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold text-black bg-white hover:bg-zinc-200 shadow-[0_4px_24px_rgba(255,255,255,0.2)] hover:scale-[1.02] transition-all transform active:scale-98"
             >
-              <span>Get Started</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>Launch Studio</span>
+              <span className="font-mono">&gt;</span>
             </a>
 
             <a
               href="https://github.com/ezeslucky/nexio"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-[#fafaf9] bg-[#141210] hover:bg-[#1c1917] border border-[#292524] hover:border-[#44403c] transition-all"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-xs font-mono font-medium text-[#fafaf9] bg-[#141210] hover:bg-[#1c1917] border border-white/15 hover:border-white/30 transition-all"
             >
               <Github className="w-4 h-4 text-[#a6a09b]" />
               <span>View on GitHub</span>
-              <span className="font-mono text-xs text-indigo-400 font-semibold ml-1">★ {formattedStars}</span>
+              <span className="font-mono text-xs text-[#D7AFFF] font-semibold ml-1">★ {formattedStars}</span>
             </a>
-          </div>
+          </motion.div>
 
           {/* Supporting Line */}
           <div className="flex items-center gap-3 text-xs font-mono text-[#78716c]">
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              Open source
+              Open source (Apache 2.0)
             </span>
             <span>·</span>
-            <span>Local-first</span>
+            <span>Local-first SQLite</span>
             <span>·</span>
-            <span>AI-powered</span>
+            <span>Procedural Memory</span>
           </div>
         </div>
 
         {/* Master Showcase: The Unified Nexio Interface */}
-        <div className="mt-14 relative">
-          {/* Subtle Outer Frame Border & Corner Accents */}
-          <div className="relative rounded-2xl md:rounded-3xl border border-[#292524] bg-[#12100e] shadow-mockup overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-14 relative"
+        >
+          {/* Subtle Outer Frame Border & Corner Accents with Memorable Rim Light */}
+          <div className="relative rounded-2xl md:rounded-3xl border border-white/15 bg-[#090a0d] memorable-rim-light overflow-hidden">
             {/* Window Chrome Header */}
             <div className="flex items-center justify-between h-12 px-4 sm:px-6 bg-[#161412] border-b border-[#292524]">
               {/* Left: macOS dots & Breadcrumbs */}
@@ -458,7 +509,7 @@ export default function Hero({ onOpenDemo }: HeroProps) {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

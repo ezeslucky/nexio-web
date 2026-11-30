@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { ArrowRight, Github, Sparkles } from "lucide-react";
 
 interface FinalCTAProps {
@@ -9,32 +10,40 @@ interface FinalCTAProps {
 
 export default function FinalCTA({ onOpenDemo }: FinalCTAProps) {
   return (
-    <section className="py-24 md:py-36 bg-[#0c0a09] relative border-t border-[#292524] overflow-hidden">
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="py-28 md:py-40 bg-[#000000] relative border-t border-white/[0.08] overflow-hidden"
+    >
       {/* Radiant Atmospheric Spotlight */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[400px] pointer-events-none">
-        <div className="w-full h-full bg-gradient-to-b from-indigo-600/20 via-violet-600/10 to-transparent blur-[140px] rounded-full" />
+        <div className="w-full h-full bg-gradient-to-b from-[#FF9367]/15 via-[#D7AFFF]/15 to-transparent blur-[160px] rounded-full" />
       </div>
 
       {/* Grid Pattern */}
-      <div className="absolute inset-0 bg-fine-dots opacity-30 pointer-events-none" />
+      <div className="absolute inset-0 bg-fine-dots opacity-20 pointer-events-none" />
 
       <div className="strand-container relative z-10 text-center">
         <div className="max-w-3xl mx-auto flex flex-col items-center">
           {/* Top Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 rounded-full bg-[#181614] border border-[#292524] text-xs font-mono text-[#a6a09b]">
-            <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Open Source &amp; Self-Hostable · Apache 2.0</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 rounded-full bg-[#0d0e12] border border-white/[0.1] text-xs font-mono text-neutral-400">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF9367]" />
+            <span className="tracking-wider uppercase">Open Source &amp; Self-Hostable · Apache 2.0</span>
           </div>
 
-          {/* Headline */}
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#fafaf9] leading-[1.12] mb-6">
-            Give your ideas room to become{" "}
-            <span className="text-gradient-violet">something bigger.</span>
+          {/* Headline with Instrument Serif Italic Accent */}
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#fafaf9] leading-[1.12] mb-6">
+            Give Your Ideas Room to Become{" "}
+            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
+              Something Bigger.
+            </span>
           </h2>
 
           {/* Supporting Text */}
-          <p className="max-w-xl text-base sm:text-lg md:text-xl text-[#a6a09b] leading-relaxed mb-10">
-            Bring your knowledge, creative thinking, and AI workflows into one connected workspace.
+          <p className="max-w-xl text-base sm:text-lg text-neutral-400 font-mono leading-relaxed mb-10">
+            Bring your knowledge, visual architecture, diagramming, and autonomous AI pipelines into one connected workspace.
           </p>
 
           {/* Action Buttons */}
@@ -43,7 +52,7 @@ export default function FinalCTA({ onOpenDemo }: FinalCTAProps) {
               href="https://app.technexio.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-xl shadow-indigo-600/30 hover:shadow-indigo-600/50 transition-all transform active:scale-98"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-xs font-mono uppercase tracking-wider font-semibold text-black bg-white hover:bg-neutral-200 shadow-[0_0_40px_rgba(255,255,255,0.25)] transition-all transform active:scale-95"
             >
               <span>Get Started with Nexio</span>
               <ArrowRight className="w-4 h-4" />
@@ -53,14 +62,14 @@ export default function FinalCTA({ onOpenDemo }: FinalCTAProps) {
               href="https://github.com/ezeslucky/nexio"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-medium text-[#fafaf9] bg-[#141210] hover:bg-[#1c1917] border border-[#292524] hover:border-[#44403c] transition-all"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs font-mono uppercase tracking-wider font-semibold text-[#fafaf9] bg-[#0d0e12] hover:bg-[#14161d] border border-white/[0.1] hover:border-white/20 transition-all"
             >
-              <Github className="w-4 h-4 text-[#a6a09b]" />
-              <span>Explore the Source</span>
+              <Github className="w-4 h-4 text-neutral-400" />
+              <span>Explore GitHub</span>
             </a>
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

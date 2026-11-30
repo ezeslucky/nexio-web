@@ -30,8 +30,23 @@ const config: Config = {
           amber: "#f59e0b",
           rose: "#f43f5e",
         },
+        memorable: {
+          sunset: "#FF9367",
+          lilac: "#D7AFFF",
+          violet: "#A987F8",
+          purple: "#6E5FAF",
+          cyan: "#38bdf8",
+          dark: "#060608",
+          card: "#0d0e12",
+        },
       },
       fontFamily: {
+        serif: [
+          '"Instrument Serif"',
+          "Georgia",
+          "Cambria",
+          "serif",
+        ],
         sans: [
           "Geist",
           "Inter",
@@ -60,14 +75,26 @@ const config: Config = {
         card: "0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05)",
         cardHover: "0 10px 30px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12)",
         mockup: "0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)",
+        memorable: "0 30px 90px rgba(0, 0, 0, 0.95), inset 0 1px 2px rgba(255, 255, 255, 0.35), inset 0 -1px 2px rgba(0, 0, 0, 0.8)",
+        memorableGlow: "0 0 80px -10px rgba(177, 159, 255, 0.25), 0 0 30px -5px rgba(255, 147, 103, 0.2)",
       },
       animation: {
         "pulse-slow": "pulseSlow 4s ease-in-out infinite",
         "flow-line": "flowLine 3s linear infinite",
         "marquee": "marquee 35s linear infinite",
         "marquee-reverse": "marqueeReverse 35s linear infinite",
+        "code-fade": "codeLineFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "cursor-blink": "cursorBlink 1s step-start infinite",
       },
       keyframes: {
+        codeLineFade: {
+          "0%": { opacity: "0", transform: "translateY(0.4vh)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        cursorBlink: {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0" },
+        },
         pulseSlow: {
           "0%, 100%": { opacity: "1", transform: "scale(1)" },
           "50%": { opacity: "0.8", transform: "scale(1.02)" },

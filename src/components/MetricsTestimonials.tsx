@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 
 export default function MetricsTestimonials() {
@@ -34,7 +35,7 @@ export default function MetricsTestimonials() {
       name: "Marcus Vance",
       title: "VP of Product @ HyperScale AI",
       avatar: "MV",
-      avatarBg: "bg-indigo-600",
+      avatarBg: "bg-white text-black",
     },
     {
       quote:
@@ -42,7 +43,7 @@ export default function MetricsTestimonials() {
       name: "Sophia Zhang",
       title: "Staff Infrastructure Engineer @ CloudCore",
       avatar: "SZ",
-      avatarBg: "bg-cyan-600",
+      avatarBg: "bg-white text-black",
     },
     {
       quote:
@@ -50,23 +51,29 @@ export default function MetricsTestimonials() {
       name: "Julian Rivera",
       title: "Co-Founder & CTO @ VectorWorks",
       avatar: "JR",
-      avatarBg: "bg-violet-600",
+      avatarBg: "bg-white text-black",
     },
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#0c0a09] relative border-t border-[#292524] overflow-hidden">
+    <motion.section
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="py-24 md:py-32 bg-[#000000] relative border-t border-white/[0.08] overflow-hidden"
+    >
       <div className="strand-container">
         {/* Metric Stats Banner */}
         <div className="mb-20">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-8 rounded-2xl bg-[#141210] border border-[#292524]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-8 rounded-2xl bg-[#0d0e12] border border-white/[0.08] memorable-rim-light">
             {stats.map((stat, i) => (
-              <div key={i} className="space-y-1 sm:space-y-2 border-r border-[#292524] last:border-r-0 pr-4">
-                <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#fafaf9] font-mono tracking-tight text-gradient-primary">
+              <div key={i} className="space-y-1 sm:space-y-2 border-r border-white/[0.08] last:border-r-0 pr-4">
+                <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8] font-mono tracking-tight">
                   {stat.value}
                 </div>
-                <div className="text-sm font-semibold text-[#fafaf9]">{stat.label}</div>
-                <p className="text-xs text-[#a6a09b] line-clamp-2 leading-relaxed">
+                <div className="text-sm font-semibold font-mono text-[#fafaf9]">{stat.label}</div>
+                <p className="text-xs text-neutral-400 font-mono line-clamp-2 leading-relaxed">
                   {stat.description}
                 </p>
               </div>
@@ -75,15 +82,18 @@ export default function MetricsTestimonials() {
         </div>
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 md:mb-16">
-          <div className="text-xs font-mono tracking-widest text-indigo-400 uppercase font-semibold mb-3 flex items-center gap-2">
-            <span className="w-3 h-px bg-indigo-500" />
-            TESTIMONIALS &amp; IMPACT
+        <div className="max-w-3xl mb-12 md:mb-16 space-y-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-xs font-mono text-[#38bdf8] tracking-wider uppercase">
+            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
+            <span>TESTIMONIALS &amp; IMPACT</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9] mb-4">
-            Loved by technical builders &amp; fast-moving teams.
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9]">
+            Loved by Technical Builders &amp;{" "}
+            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
+              High-Velocity Teams.
+            </span>
           </h2>
-          <p className="text-base sm:text-lg text-[#a6a09b] leading-relaxed">
+          <p className="text-sm md:text-base text-neutral-400 font-mono leading-relaxed">
             See how forward-thinking engineering organizations and product leaders build their knowledge operating systems on Nexio.
           </p>
         </div>
@@ -91,32 +101,36 @@ export default function MetricsTestimonials() {
         {/* Testimonials 3 Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.map((item, index) => (
-            <div
+            <motion.div
               key={index}
-              className="p-6 sm:p-7 rounded-2xl bg-[#141210] border border-[#292524] hover:border-[#44403c] transition-all flex flex-col justify-between shadow-card hover:shadow-cardHover"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
+              className="p-6 sm:p-7 rounded-2xl bg-[#0d0e12] border border-white/[0.08] hover:border-white/20 transition-all flex flex-col justify-between shadow-card hover:shadow-cardHover"
             >
               <div>
-                <Quote className="w-6 h-6 text-indigo-500/40 mb-4" />
-                <p className="text-sm text-[#fafaf9] leading-relaxed mb-6 font-normal">
+                <Quote className="w-6 h-6 text-[#D7AFFF]/40 mb-4" />
+                <p className="text-sm text-neutral-300 font-mono leading-relaxed mb-6">
                   &quot;{item.quote}&quot;
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-[#292524] flex items-center gap-3">
+              <div className="pt-4 border-t border-white/[0.08] flex items-center gap-3">
                 <div
-                  className={`w-9 h-9 rounded-full ${item.avatarBg} text-white font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm`}
+                  className={`w-9 h-9 rounded-full ${item.avatarBg} font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm`}
                 >
                   {item.avatar}
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#fafaf9]">{item.name}</div>
-                  <div className="text-[11px] text-[#78716c]">{item.title}</div>
+                  <div className="text-xs font-semibold font-mono text-[#fafaf9]">{item.name}</div>
+                  <div className="text-[11px] font-mono text-neutral-500">{item.title}</div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

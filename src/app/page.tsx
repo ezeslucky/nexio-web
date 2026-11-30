@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import MemorableWorkflowSection from "@/components/MemorableWorkflowSection";
 import ThreePillars from "@/components/ThreePillars";
 import InfiniteCanvasSection from "@/components/InfiniteCanvasSection";
 import WorkflowStudioSection from "@/components/WorkflowStudioSection";
@@ -66,6 +67,9 @@ export default function Home() {
 
       {/* 2. Hero Section: Eyebrow, Oversized Headline, Master Interconnected Canvas Showcase */}
       <Hero onOpenDemo={() => setDemoModalOpen(true)} />
+
+      {/* Memorable.sh Procedural Intelligence & 3-Step Sticky Interactive Walkthrough */}
+      <MemorableWorkflowSection />
 
       {/* 3. Section C — Product Philosophy: "Not another tool. Your entire workspace." */}
       <ThreePillars />

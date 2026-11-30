@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -126,4 +126,45 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Memorable-style Iridescent Gradient & Spotlight Utilities */
+.memorable-card-gradient {
+  background: radial-gradient(
+    18vw circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 147, 103, 0.95) 0%,
+    rgba(215, 175, 255, 0.72) 32%,
+    rgba(169, 135, 248, 0.28) 48%,
+    transparent 62%
+  ),
+  conic-gradient(
+    from var(--angle, 0deg) at 50% 50%,
+    transparent 0deg,
+    rgba(255, 147, 103, 0.85) 30deg,
+    rgba(215, 175, 255, 0.7) 55deg,
+    rgba(169, 135, 248, 0.35) 75deg,
+    transparent 100deg,
+    transparent 360deg
+  ),
+  linear-gradient(
+    145deg,
+    rgba(255, 147, 103, 0.4) 0%,
+    rgba(212, 160, 232, 0.25) 38%,
+    rgba(169, 135, 248, 0.3) 68%,
+    rgba(110, 95, 175, 0.35) 100%
+  );
+}
+
+.text-gradient-memorable {
+  background: linear-gradient(135deg, #FF9367 0%, #D7AFFF 40%, #B19FFF 70%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.memorable-rim-light {
+  box-shadow: 
+    0 30px 90px rgba(0, 0, 0, 0.95),
+    inset 0 1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.8);
 }
