@@ -149,26 +149,25 @@ export default function WorkspaceAISection() {
   return (
     <motion.section
       id="ai"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="py-24 md:py-32 bg-[#000000] relative border-t border-white/[0.08] overflow-hidden"
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="py-24 md:py-32 bg-[#0b0d14] relative border-t border-white/[0.08] overflow-hidden"
     >
       <div className="strand-container">
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 md:mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D7AFFF]/10 border border-[#D7AFFF]/30 text-xs font-mono text-[#D7AFFF] tracking-wider uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#D7AFFF] animate-pulse" />
-            <span>INTELLIGENT WORKSPACE PARTNER</span>
+        <div className="max-w-3xl mb-12 md:mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-xs font-mono text-[#a3a9b8]">
+            <span>Spatial intelligence engine</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9]">
-            Intelligence Where Your{" "}
-            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
-              Ideas Reside.
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.03em] text-[#eef0f5]">
+            Intelligence where your{" "}
+            <span className="font-serif italic font-normal text-[#a3a9b8]">
+              ideas reside.
             </span>
           </h2>
-          <p className="text-sm md:text-base text-neutral-400 font-mono leading-relaxed">
+          <p className="text-sm md:text-base text-[#a3a9b8] leading-relaxed">
             Nexio&apos;s multimodal partner directly edits your canvas rather than living in a detached chat sidebar. Synthesize, outline, draft, and structure ideas with spatial awareness.
           </p>
         </div>
@@ -176,32 +175,32 @@ export default function WorkspaceAISection() {
         {/* Interactive Showcase: Selector + Dynamic Canvas Result */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Interactive Task Selectors (Col 1-5) */}
-          <div className="lg:col-span-5 space-y-2.5">
-            <div className="text-xs font-mono text-neutral-500 uppercase tracking-wider mb-2">
-              Select Transformation Task:
+          <div className="lg:col-span-5 space-y-2">
+            <div className="text-xs font-mono text-[#7a8296] mb-2">
+              Select transformation task:
             </div>
             {tasks.map((task, idx) => (
               <button
                 key={task.id}
                 onClick={() => setSelectedTask(idx)}
-                className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between ${
+                className={`w-full text-left p-3 rounded-lg border transition-colors flex items-center justify-between ${
                   selectedTask === idx
-                    ? "bg-[#0d0e12] border-white/30 shadow-lg ring-1 ring-white/20"
-                    : "bg-[#0d0e12]/60 border-white/[0.08] hover:border-white/20 text-neutral-400"
+                    ? "bg-[#11141c] border-white/20 text-[#eef0f5]"
+                    : "bg-[#07080d] border-white/[0.08] hover:border-white/20 text-[#7a8296]"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-black border border-white/[0.08]">
+                  <div className="p-1.5 rounded-md bg-[#1a1e28] border border-white/[0.08] text-[#eef0f5]">
                     {task.icon}
                   </div>
                   <div>
-                    <div className="text-xs font-semibold font-mono text-[#fafaf9]">{task.title}</div>
-                    <div className="text-[11px] font-mono text-neutral-500 line-clamp-1">{task.outputBadge}</div>
+                    <div className="text-xs font-medium text-[#eef0f5]">{task.title}</div>
+                    <div className="text-[11px] font-mono text-[#7a8296] line-clamp-1">{task.outputBadge}</div>
                   </div>
                 </div>
                 <ArrowRight
-                  className={`w-4 h-4 transition-transform ${
-                    selectedTask === idx ? "text-white translate-x-1" : "text-neutral-600"
+                  className={`w-3.5 h-3.5 transition-transform ${
+                    selectedTask === idx ? "text-[#eef0f5] translate-x-0.5" : "text-[#7a8296]"
                   }`}
                 />
               </button>
@@ -209,15 +208,13 @@ export default function WorkspaceAISection() {
           </div>
 
           {/* Right Column: Dynamic AI Canvas Transformation Studio (Col 6-12) */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#0d0e12] border border-white/[0.1] p-5 sm:p-7 shadow-mockup flex flex-col justify-between memorable-rim-light">
+          <div className="lg:col-span-7 rounded-xl bg-[#07080d] border border-white/[0.08] p-5 sm:p-6 shadow-sm flex flex-col justify-between">
             {/* Command Prompt Box */}
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                 <div className="flex items-center gap-2">
-                  <div className="p-1 rounded-md bg-white text-black">
-                    <Sparkles className="w-3.5 h-3.5" />
-                  </div>
-                  <span className="text-xs font-semibold font-mono text-[#fafaf9]">Nexio Multimodal Copilot</span>
+                  <span className="w-2 h-2 rounded-full bg-[#38bdf8]" />
+                  <span className="text-xs font-mono font-medium text-[#eef0f5]">Canvas Copilot Engine</span>
                 </div>
                 <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                   Model: Claude 3.5 Sonnet
@@ -225,11 +222,11 @@ export default function WorkspaceAISection() {
               </div>
 
               {/* Natural Language Prompt Input Simulation */}
-              <div className="p-3.5 rounded-xl bg-black border border-white/[0.08]">
-                <div className="text-[10px] font-mono text-neutral-500 uppercase mb-1">
+              <div className="p-3.5 rounded-lg bg-[#11141c] border border-white/[0.08]">
+                <div className="text-[10px] font-mono text-[#7a8296] mb-1">
                   User Canvas Command:
                 </div>
-                <p className="text-xs sm:text-sm font-medium font-mono text-[#fafaf9] leading-relaxed">
+                <p className="text-xs sm:text-sm font-normal text-[#eef0f5] leading-relaxed">
                   &quot;{currentTask.prompt}&quot;
                 </p>
               </div>
@@ -237,26 +234,26 @@ export default function WorkspaceAISection() {
               {/* Live Canvas Generation Output */}
               <div className="space-y-2 pt-2">
                 <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="font-semibold text-[#fafaf9] flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#D7AFFF] animate-pulse" />
+                  <span className="font-medium text-[#eef0f5] flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                     {currentTask.outputTitle}
                   </span>
-                  <span className="text-[10px] text-[#D7AFFF] bg-[#D7AFFF]/10 border border-[#D7AFFF]/20 px-2 py-0.5 rounded">
+                  <span className="text-[10px] text-[#7a8296] bg-white/5 border border-white/[0.08] px-2 py-0.5 rounded">
                     {currentTask.outputBadge}
                   </span>
                 </div>
 
                 {/* Preview Content */}
-                <div className="p-4 rounded-xl bg-black border border-white/[0.08]">
+                <div className="p-4 rounded-lg bg-[#11141c] border border-white/[0.08]">
                   {currentTask.preview}
                 </div>
               </div>
             </div>
 
             {/* Bottom Generation Metrics */}
-            <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-neutral-500">
+            <div className="pt-4 mt-4 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono text-[#7a8296]">
               <span>Context: 12.4k tokens</span>
-              <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
+              <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Rendered directly to canvas
               </span>

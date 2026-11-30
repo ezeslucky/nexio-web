@@ -41,85 +41,78 @@ export default function Hero({ onOpenDemo }: HeroProps) {
   const [copiedCli, setCopiedCli] = useState(false);
 
   return (
-    <section className="relative pt-28 md:pt-36 pb-20 md:pb-28 overflow-hidden bg-[#0c0a09]">
-      {/* Background Architectural Ambient Lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none opacity-40">
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-b from-indigo-600/25 via-violet-600/10 to-transparent blur-[120px] rounded-full" />
-        <div className="absolute top-24 left-1/3 -translate-x-1/2 w-[400px] h-[250px] bg-cyan-500/15 blur-[100px] rounded-full" />
-      </div>
-
-      {/* Subtle Grid Pattern Overlay */}
-      <div className="absolute inset-0 bg-grid-pattern opacity-[0.22] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
+    <section className="relative pt-24 md:pt-32 pb-20 md:pb-28 overflow-hidden bg-[#0b0d14]">
+      {/* Subtle Technical Grid Pattern Overlay */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-10 pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]" />
 
       <div className="strand-container relative z-10">
         {/* Header Eyebrow & Announcement Badge */}
         <div className="flex flex-col items-center text-center">
-          {/* Strand-Style Top Announcement Pill */}
+          {/* Top Announcement Pill */}
           <Link
             href="/logging-sentinel"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-7 rounded-full bg-[#181614] hover:bg-[#211e1b] border border-amber-500/30 hover:border-amber-400/50 text-xs font-medium text-[#fafaf9] transition-all group shadow-sm max-w-[92vw] overflow-hidden"
+            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] text-xs font-mono text-[#a3a9b8] transition-colors group"
           >
-            <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse flex-shrink-0" />
-            <span className="text-amber-400 font-semibold tracking-wide uppercase text-[10px] bg-amber-500/10 px-1.5 py-0.5 rounded flex-shrink-0">
-              New Tool
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] flex-shrink-0" />
+            <span className="text-[#eef0f5] font-medium text-[11px] flex-shrink-0">
+              Observability Sentinel
             </span>
-            <span className="text-[#a6a09b] group-hover:text-[#fafaf9] transition-colors truncate">
-              AI Repo Logging Sentinel: Detect observability blindspots before production
+            <span className="text-[#7a8296] hidden sm:inline">·</span>
+            <span className="text-[#7a8296] group-hover:text-[#a3a9b8] transition-colors truncate hidden sm:inline">
+              AST repo scanner detecting missing logs &amp; generating patches
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#78716c] group-hover:text-amber-400 transition-transform group-hover:translate-x-0.5 flex-shrink-0" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#7a8296] group-hover:text-[#eef0f5] transition-transform group-hover:translate-x-0.5 flex-shrink-0" />
           </Link>
 
           {/* Eyebrow */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-[11px] sm:text-xs md:text-sm font-mono tracking-widest text-indigo-400 uppercase font-semibold mb-4 flex items-center gap-2"
+            transition={{ duration: 0.4 }}
+            className="text-xs font-mono text-[#7a8296] mb-3 flex items-center gap-2"
           >
-            <span className="w-4 h-px bg-indigo-500/50" />
-            THE NEXT-GENERATION WORKSPACE
-            <span className="w-4 h-px bg-indigo-500/50" />
+            <span>Local-first technical architecture studio</span>
           </motion.div>
 
-          {/* Main Headline with Memorable-style Instrument Serif Italic Accent */}
+          {/* Main Headline with Solid Text and Italic Display Accent */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-normal tracking-[-0.035em] text-[#fafaf9] leading-[1.08] mb-6 px-2"
+            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-4xl text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] text-[#eef0f5] leading-[1.08] mb-6 px-2"
           >
-            Your entire world of work.{" "}
-            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8] block sm:inline">
+            Your entire architecture.{" "}
+            <span className="font-serif italic font-normal text-[#a3a9b8] block sm:inline">
               One procedural canvas.
             </span>
           </motion.h1>
 
           {/* Supporting Text */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-2xl text-base sm:text-lg md:text-xl text-zinc-400 leading-relaxed mb-6 font-normal"
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl text-sm sm:text-base md:text-lg text-[#a3a9b8] leading-relaxed mb-6 font-normal"
           >
-            Nexio unifies knowledge, infinite canvases, and procedural AI memory in one powerful developer-first workspace. Stop re-deriving plans—run deterministically.
+            Nexio unifies system specifications, technical diagrams, and deterministically executed AI pipelines on an offline-first SQLite surface.
           </motion.p>
 
           {/* 1-Click Install Command Pill */}
           <motion.div
-            initial={{ opacity: 0, y: 15 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="flex items-center gap-2 mb-8 px-4 py-2 rounded-xl bg-zinc-950/90 border border-white/15 backdrop-blur-xl shadow-lg"
+            transition={{ duration: 0.4, delay: 0.25 }}
+            className="flex items-center gap-2 mb-8 px-3.5 py-1.5 rounded-lg bg-[#11141c] border border-white/[0.08]"
           >
-            <span className="text-zinc-500 font-mono text-xs">$</span>
-            <code className="font-mono text-xs text-[#38bdf8]">curl -fsSL https://get.technexio.me | sh</code>
+            <span className="text-[#7a8296] font-mono text-xs">$</span>
+            <code className="font-mono text-xs text-[#eef0f5]">curl -fsSL https://get.technexio.me | sh</code>
             <button
               onClick={() => {
                 navigator.clipboard.writeText("curl -fsSL https://get.technexio.me | sh");
                 setCopiedCli(true);
                 setTimeout(() => setCopiedCli(false), 2000);
               }}
-              className="p-1 rounded hover:bg-white/10 text-zinc-400 hover:text-white transition-colors ml-1"
+              className="p-1 rounded hover:bg-white/5 text-[#7a8296] hover:text-[#eef0f5] transition-colors ml-1"
               title="Copy install command"
             >
               {copiedCli ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -128,16 +121,16 @@ export default function Hero({ onOpenDemo }: HeroProps) {
 
           {/* CTA Row */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-6"
+            transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-wrap items-center justify-center gap-3 mb-6"
           >
             <a
               href="https://app.technexio.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-mono tracking-wider uppercase font-semibold text-black bg-white hover:bg-zinc-200 shadow-[0_4px_24px_rgba(255,255,255,0.2)] hover:scale-[1.02] transition-all transform active:scale-98"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold text-[#0b0d14] bg-[#eef0f5] hover:bg-white transition-colors"
             >
               <span>Launch Studio</span>
               <span className="font-mono">&gt;</span>
@@ -147,101 +140,74 @@ export default function Hero({ onOpenDemo }: HeroProps) {
               href="https://github.com/ezeslucky/nexio"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-xs font-mono font-medium text-[#fafaf9] bg-[#141210] hover:bg-[#1c1917] border border-white/15 hover:border-white/30 transition-all"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-mono font-medium text-[#eef0f5] bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] transition-colors"
             >
-              <Github className="w-4 h-4 text-[#a6a09b]" />
-              <span>View on GitHub</span>
-              <span className="font-mono text-xs text-[#D7AFFF] font-semibold ml-1">★ {formattedStars}</span>
+              <Github className="w-4 h-4 text-[#7a8296]" />
+              <span>GitHub</span>
+              <span className="font-mono text-xs text-[#a3a9b8] ml-1 tabular-nums">★ {formattedStars}</span>
             </a>
           </motion.div>
 
           {/* Supporting Line */}
-          <div className="flex items-center gap-3 text-xs font-mono text-[#78716c]">
+          <div className="flex items-center gap-3 text-xs font-mono text-[#7a8296]">
             <span className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               Open source (Apache 2.0)
             </span>
             <span>·</span>
             <span>Local-first SQLite</span>
             <span>·</span>
-            <span>Procedural Memory</span>
+            <span>CRDT Multi-cursor</span>
           </div>
         </div>
 
         {/* Master Showcase: The Unified Nexio Interface */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-14 relative"
+          transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-12 relative"
         >
-          {/* Subtle Outer Frame Border & Corner Accents with Memorable Rim Light */}
-          <div className="relative rounded-2xl md:rounded-3xl border border-white/15 bg-[#090a0d] memorable-rim-light overflow-hidden">
+          {/* Outer Frame with Hairline Border */}
+          <div className="relative rounded-2xl border border-white/[0.08] bg-[#07080d] overflow-hidden shadow-2xl">
             {/* Window Chrome Header */}
-            <div className="flex items-center justify-between h-12 px-4 sm:px-6 bg-[#161412] border-b border-[#292524]">
+            <div className="flex items-center justify-between h-11 px-4 bg-[#11141c] border-b border-white/[0.08]">
               {/* Left: macOS dots & Breadcrumbs */}
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-[#3c3733]" />
-                  <span className="w-3 h-3 rounded-full bg-[#3c3733]" />
-                  <span className="w-3 h-3 rounded-full bg-[#3c3733]" />
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
                 </div>
-                <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[#a6a09b]">
-                  <span className="text-[#78716c]">workspace</span>
+                <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-[#a3a9b8]">
+                  <span className="text-[#7a8296]">workspace</span>
                   <span>/</span>
-                  <span className="text-[#fafaf9] font-medium">Q4 Growth & AI Pipeline</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold ml-1">
-                    Live Sync
+                  <span className="text-[#eef0f5] font-medium">Architecture &amp; Pipeline</span>
+                  <span className="px-1.5 py-0.2 rounded text-[10px] bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono ml-1">
+                    Live
                   </span>
                 </div>
               </div>
 
               {/* Center: View Switcher */}
-              <div className="flex items-center p-0.5 bg-[#0c0a09] border border-[#292524] rounded-lg">
-                <button
-                  onClick={() => setActiveTab("canvas")}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-all ${
-                    activeTab === "canvas"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-[#a6a09b] hover:text-[#fafaf9]"
-                  }`}
-                >
-                  <Layers className="w-3 h-3" />
-                  <span className="hidden md:inline">Infinite Canvas</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab("doc")}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-all ${
-                    activeTab === "doc"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-[#a6a09b] hover:text-[#fafaf9]"
-                  }`}
-                >
-                  <FileText className="w-3 h-3" />
-                  <span className="hidden md:inline">Document</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab("workflow")}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-all ${
-                    activeTab === "workflow"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-[#a6a09b] hover:text-[#fafaf9]"
-                  }`}
-                >
-                  <Zap className="w-3 h-3" />
-                  <span className="hidden md:inline">AI Workflows</span>
-                </button>
-                <button
-                  onClick={() => setActiveTab("presentation")}
-                  className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-all ${
-                    activeTab === "presentation"
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "text-[#a6a09b] hover:text-[#fafaf9]"
-                  }`}
-                >
-                  <Presentation className="w-3 h-3" />
-                  <span className="hidden md:inline">Slides</span>
-                </button>
+              <div className="flex items-center p-0.5 bg-[#07080d] border border-white/[0.08] rounded-lg">
+                {(["canvas", "doc", "workflow", "presentation"] as const).map((tab) => (
+                  <button
+                    key={tab}
+                    onClick={() => setActiveTab(tab)}
+                    className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-md transition-colors ${
+                      activeTab === tab
+                        ? "bg-[#1a1e28] text-[#eef0f5] font-medium"
+                        : "text-[#7a8296] hover:text-[#eef0f5]"
+                    }`}
+                  >
+                    {tab === "canvas" && <Layers className="w-3 h-3" />}
+                    {tab === "doc" && <FileText className="w-3 h-3" />}
+                    {tab === "workflow" && <Zap className="w-3 h-3" />}
+                    {tab === "presentation" && <Presentation className="w-3 h-3" />}
+                    <span className="hidden md:inline capitalize">{tab}</span>
+                  </button>
+                ))}
               </div>
 
               {/* Right: Zoom controls & Presence */}
@@ -298,26 +264,24 @@ export default function Hero({ onOpenDemo }: HeroProps) {
                 {/* Connection from Document to AI Workflow Node */}
                 <path
                   d="M 360 220 C 440 220, 440 160, 520 160"
-                  stroke="url(#curveGrad1)"
-                  strokeWidth="2"
-                  strokeDasharray="6 4"
+                  stroke="rgba(238, 240, 245, 0.15)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
                   fill="none"
-                  className="animate-flow-line"
                 />
 
                 {/* Connection from AI Node to Presentation Frame */}
                 <path
                   d="M 780 180 C 860 180, 860 300, 940 300"
-                  stroke="url(#curveGrad2)"
-                  strokeWidth="2"
-                  strokeDasharray="6 4"
+                  stroke="rgba(56, 189, 248, 0.4)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
                   fill="none"
-                  className="animate-flow-line"
                 />
 
-                {/* Glowing Flow Node Pulses */}
-                <circle cx="440" cy="190" r="4" fill="#818cf8" className="animate-ping" />
-                <circle cx="860" cy="240" r="4" fill="#38bdf8" className="animate-ping" />
+                {/* Flow Node Pins (Static, Instrument Grade) */}
+                <circle cx="440" cy="190" r="3" fill="#eef0f5" />
+                <circle cx="860" cy="240" r="3" fill="#38bdf8" />
               </svg>
 
               {/* Floating Canvas Elements Grid / Interconnected Layout */}
@@ -325,35 +289,35 @@ export default function Hero({ onOpenDemo }: HeroProps) {
                 {/* 1. Left Block: Rich Document & Wiki Block (Col 1-5) */}
                 <div className="lg:col-span-5 space-y-4">
                   {/* Rich Text Knowledge Card */}
-                  <div className="p-4 sm:p-5 rounded-xl bg-[#141210]/95 border border-[#292524] shadow-card backdrop-blur-md hover:border-indigo-500/30 transition-all">
-                    <div className="flex items-center justify-between mb-3 pb-2 border-b border-[#292524]">
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#11141c] border border-white/[0.08] shadow-sm hover:border-white/20 transition-colors">
+                    <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/[0.08]">
                       <div className="flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-indigo-400" />
-                        <span className="text-xs font-semibold text-[#fafaf9]">Product Strategy Spec.md</span>
+                        <FileText className="w-4 h-4 text-[#7a8296]" />
+                        <span className="text-xs font-semibold text-[#eef0f5]">Architecture_Specification.md</span>
                       </div>
-                      <span className="text-[10px] font-mono text-[#78716c]">Doc #842</span>
+                      <span className="text-[10px] font-mono text-[#7a8296]">Doc #842</span>
                     </div>
 
-                    <h3 className="text-sm font-semibold text-[#fafaf9] mb-1.5">
+                    <h3 className="text-sm font-semibold text-[#eef0f5] mb-1.5">
                       Autonomous Intelligence Architecture
                     </h3>
-                    <p className="text-xs text-[#a6a09b] mb-3 leading-relaxed">
+                    <p className="text-xs text-[#a3a9b8] mb-3 leading-relaxed">
                       Nexio fuses real-time vector indexing with an edgeless whiteboard canvas. Nodes communicate across local SQLite databases without cloud roundtrips.
                     </p>
 
                     {/* Interactive Checklist Block */}
-                    <div className="space-y-1.5 p-2.5 rounded-lg bg-[#0c0a09] border border-[#292524]/60 text-xs text-[#fafaf9]">
+                    <div className="space-y-1.5 p-2.5 rounded-lg bg-[#07080d] border border-white/[0.08] text-xs text-[#eef0f5]">
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-xs text-[#a6a09b]">CRDT offline state synchronization</span>
+                        <span className="text-xs text-[#a3a9b8]">CRDT offline state synchronization</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                        <span className="text-xs text-[#a6a09b]">Node-based event pipeline engine</span>
+                        <span className="text-xs text-[#a3a9b8]">Node-based event pipeline engine</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <CircleDot className="w-3.5 h-3.5 text-indigo-400 animate-pulse" />
-                        <span className="text-xs text-[#fafaf9] font-medium">Multimodal AI canvas generation</span>
+                        <CircleDot className="w-3.5 h-3.5 text-[#38bdf8]" />
+                        <span className="text-xs text-[#eef0f5] font-medium">Multimodal AI canvas generation</span>
                       </div>
                     </div>
                   </div>

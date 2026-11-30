@@ -573,9 +573,9 @@ export default function LoggingSentinelPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080706] text-[#fafaf9] selection:bg-indigo-600/35 selection:text-white flex flex-col font-sans">
+    <div className="min-h-screen bg-[#0b0d14] text-[#eef0f5] selection:bg-[#38bdf8]/20 selection:text-white flex flex-col font-sans">
       {/* Sleek Dedicated Sentinel Header (No Marketing Navbar) */}
-      <header className="h-14 border-b border-[#292524] bg-[#0e0d0c]/95 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between z-40 sticky top-0">
+      <header className="h-12 border-b border-white/[0.08] bg-[#07080d] px-4 sm:px-6 flex items-center justify-between z-40 sticky top-0">
         <div className="flex items-center gap-3">
           <Link
             href="/"
@@ -584,13 +584,13 @@ export default function LoggingSentinelPage() {
           >
             <NexioLogo size="sm" />
           </Link>
-          <div className="h-4 w-px bg-[#292524]" />
+          <div className="h-4 w-px bg-white/[0.08]" />
           <div className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-[#fafaf9]">
+            <span className="text-xs font-medium text-[#eef0f5]">
               AI Logging Sentinel
             </span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold border border-amber-500/30">
-              OBSERVABILITY
+            <span className="text-[10px] font-mono px-2 py-0.2 rounded-md bg-[#1a1e28] text-[#a3a9b8] border border-white/[0.08]">
+              Observability
             </span>
           </div>
         </div>
@@ -598,7 +598,7 @@ export default function LoggingSentinelPage() {
         <div className="flex items-center gap-2.5 sm:gap-3">
           <Link
             href="/"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1a1816] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono text-[#7a8296] hover:text-[#eef0f5] hover:bg-[#11141c] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Back to Nexio</span>
@@ -606,7 +606,7 @@ export default function LoggingSentinelPage() {
           </Link>
           <Link
             href="/docs"
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1a1816] transition-colors"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-mono text-[#7a8296] hover:text-[#eef0f5] hover:bg-[#11141c] transition-colors"
           >
             Docs
           </Link>
@@ -614,9 +614,9 @@ export default function LoggingSentinelPage() {
             href="https://github.com/ezeslucky/nexio"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181614] hover:bg-[#221f1c] border border-[#292524] text-xs font-medium text-[#fafaf9] transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] text-xs font-mono font-medium text-[#eef0f5] transition-colors"
           >
-            <Github className="w-3.5 h-3.5 text-[#a6a09b]" />
+            <Github className="w-3.5 h-3.5 text-[#7a8296]" />
             <span className="hidden sm:inline">GitHub</span>
           </a>
         </div>

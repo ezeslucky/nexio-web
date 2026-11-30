@@ -43,10 +43,10 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full px-2.5 sm:px-6 md:px-8 pt-2.5 sm:pt-3">
       <div
-        className={`w-full max-w-[1360px] rounded-2xl border transition-all duration-300 ${
+        className={`w-full max-w-[1360px] rounded-xl border transition-colors duration-200 ${
           scrolled
-            ? "bg-[#0e0d0c]/90 border-[#292524] shadow-2xl backdrop-blur-xl"
-            : "bg-[#0e0d0c]/70 border-[#292524]/80 backdrop-blur-md"
+            ? "bg-[#07080d]/95 border-white/[0.08] shadow-lg backdrop-blur-md"
+            : "bg-[#07080d]/80 border-white/[0.08] backdrop-blur-sm"
         }`}
       >
         <div className="flex items-center justify-between h-14 px-3 sm:px-6">
@@ -313,12 +313,12 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               href="https://github.com/ezeslucky/nexio"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#181614] hover:bg-[#221f1c] border border-[#292524] text-xs font-medium text-[#fafaf9] transition-all group"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] text-xs font-medium text-[#eef0f5] transition-colors group"
             >
-              <Github className="w-3.5 h-3.5 text-[#a6a09b] group-hover:text-[#fafaf9]" />
-              <span className="text-[#a6a09b]">Star</span>
-              <span className="w-px h-3 bg-[#292524]" />
-              <span className="font-mono text-indigo-400 font-semibold">{formattedStars}</span>
+              <Github className="w-3.5 h-3.5 text-[#7a8296] group-hover:text-[#eef0f5]" />
+              <span className="text-[#a3a9b8]">Star</span>
+              <span className="w-px h-3 bg-white/[0.08]" />
+              <span className="font-mono text-[#38bdf8] font-medium tabular-nums">{formattedStars}</span>
             </a>
 
             {/* Primary CTA */}
@@ -326,7 +326,7 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               href="https://app.technexio.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="relative inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-md shadow-indigo-500/20 transition-all transform active:scale-95"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#0b0d14] bg-[#eef0f5] hover:bg-white transition-colors"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />

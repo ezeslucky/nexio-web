@@ -73,45 +73,40 @@ export default function WorkflowStudioSection() {
   return (
     <motion.section
       id="workflows"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="py-24 md:py-32 bg-[#000000] relative border-t border-white/[0.08] overflow-hidden"
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="py-24 md:py-32 bg-[#0b0d14] relative border-t border-white/[0.08] overflow-hidden"
     >
-      {/* Background Lighting */}
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-96 h-96 bg-[#38bdf8]/10 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-[#D7AFFF]/10 blur-[140px] rounded-full pointer-events-none" />
-
       <div className="strand-container relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
-          <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-xs font-mono text-[#38bdf8] tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
-              <span>VISUAL WORKFLOW STUDIO</span>
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-xs font-mono text-[#a3a9b8]">
+              <span>Visual workflow studio</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9]">
-              Automate Ideas into{" "}
-              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
-                Autonomous Action.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.03em] text-[#eef0f5]">
+              Automate ideas into{" "}
+              <span className="font-serif italic font-normal text-[#a3a9b8]">
+                deterministic action.
               </span>
             </h2>
-            <p className="text-sm md:text-base text-neutral-400 font-mono leading-relaxed">
-              Design intelligent pipelines visually. Connect triggers, frontier AI models, conditions, code, and external integrations without leaving your workspace.
+            <p className="text-sm md:text-base text-[#a3a9b8] leading-relaxed">
+              Design intelligent pipelines visually. Connect webhook triggers, frontier models, logic branches, and code blocks without leaving your workspace.
             </p>
           </div>
 
           {/* Workflow Preset Switcher */}
-          <div className="flex items-center gap-2 bg-[#0d0e12] p-1.5 rounded-xl border border-white/[0.08]">
+          <div className="flex items-center gap-1 bg-[#11141c] p-1 rounded-lg border border-white/[0.08]">
             {(["pr-review", "ticket-triage", "cron-digest"] as const).map((wf) => (
               <button
                 key={wf}
                 onClick={() => setActiveWorkflow(wf)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                className={`px-3 py-1.5 rounded-md text-xs font-mono transition-colors ${
                   activeWorkflow === wf
-                    ? "bg-white text-black font-semibold shadow-sm"
-                    : "text-neutral-400 hover:text-white"
+                    ? "bg-[#1a1e28] text-[#eef0f5] font-medium"
+                    : "text-[#7a8296] hover:text-[#eef0f5]"
                 }`}
               >
                 {wf === "pr-review" && "PR Review Pipeline"}
@@ -123,18 +118,18 @@ export default function WorkflowStudioSection() {
         </div>
 
         {/* Master Workflow Studio Mockup */}
-        <div className="relative rounded-2xl md:rounded-3xl border border-white/[0.1] bg-[#0d0e12] shadow-mockup overflow-hidden memorable-rim-light">
+        <div className="relative rounded-xl border border-white/[0.08] bg-[#07080d] shadow-sm overflow-hidden">
           {/* Studio Top Action Bar */}
-          <div className="flex items-center justify-between h-14 px-4 sm:px-6 bg-[#08090c] border-b border-white/[0.08]">
+          <div className="flex items-center justify-between h-12 px-4 sm:px-6 bg-[#11141c] border-b border-white/[0.08]">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#38bdf8]" />
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8]" />
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold font-mono text-[#fafaf9]">
+                <span className="text-xs font-mono text-[#eef0f5]">
                   {activeWorkflow === "pr-review" && "Pipeline: GitHub Webhook → Claude 3.5 → Canvas Spec"}
                   {activeWorkflow === "ticket-triage" && "Pipeline: Customer Email → GPT-4o Triage → Slack & Task Board"}
                   {activeWorkflow === "cron-digest" && "Pipeline: Daily 9AM Cron → Vector Search → Slide Summary"}
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                   Ready
                 </span>
               </div>
@@ -145,15 +140,15 @@ export default function WorkflowStudioSection() {
               <button
                 onClick={handleRunWorkflow}
                 disabled={isRunning}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider font-semibold transition-all active:scale-95 ${
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors ${
                   isRunning
-                    ? "bg-[#38bdf8]/20 text-[#38bdf8] border border-[#38bdf8]/40 cursor-not-allowed"
-                    : "bg-white text-black hover:bg-neutral-200 shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                    ? "bg-[#1a1e28] text-[#7a8296] cursor-not-allowed"
+                    : "bg-[#eef0f5] text-[#0b0d14] hover:bg-white"
                 }`}
               >
                 {isRunning ? (
                   <>
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#38bdf8]" />
                     <span>Executing Pipeline...</span>
                   </>
                 ) : (

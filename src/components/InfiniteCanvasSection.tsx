@@ -30,72 +30,67 @@ export default function InfiniteCanvasSection() {
   return (
     <motion.section
       id="canvas"
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="py-24 md:py-32 bg-[#000000] relative border-t border-white/[0.08] overflow-hidden"
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="py-24 md:py-32 bg-[#0b0d14] relative border-t border-white/[0.08] overflow-hidden"
     >
-      {/* Background Glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 bg-[#D7AFFF]/10 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#FF9367]/10 blur-[140px] rounded-full pointer-events-none" />
-
       <div className="strand-container relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-16 gap-6">
-          <div className="max-w-2xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D7AFFF]/10 border border-[#D7AFFF]/30 text-xs font-mono text-[#D7AFFF] tracking-wider uppercase">
-              <span className="w-2 h-2 rounded-full bg-[#D7AFFF] animate-pulse" />
-              <span>EDGELESS CANVAS</span>
+          <div className="max-w-2xl space-y-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-xs font-mono text-[#a3a9b8]">
+              <span>Edgeless spatial canvas</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9]">
-              Think Beyond{" "}
-              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
-                Linear Documents.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.03em] text-[#eef0f5]">
+              Think beyond{" "}
+              <span className="font-serif italic font-normal text-[#a3a9b8]">
+                linear documents.
               </span>
             </h2>
-            <p className="text-sm md:text-base text-neutral-400 font-mono leading-relaxed">
-              Every idea deserves spatial room to grow. Combine writing, technical diagrams, structured tables, embedded pages, and slides on a single infinite coordinate plane.
+            <p className="text-sm md:text-base text-[#a3a9b8] leading-relaxed">
+              Every system idea deserves spatial room to grow. Combine architectural specifications, connected schemas, structured tables, and frame slides on a single coordinate plane.
             </p>
           </div>
 
           {/* Quick Capability Tags */}
-          <div className="flex flex-wrap gap-2 text-xs font-mono text-neutral-400">
-            <span className="px-3 py-1.5 rounded-lg bg-[#0d0e12] border border-white/[0.08] text-neutral-300">
+          <div className="flex flex-wrap gap-2 text-xs font-mono text-[#7a8296]">
+            <span className="px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-[#a3a9b8]">
               Infinite Zoom
             </span>
-            <span className="px-3 py-1.5 rounded-lg bg-[#0d0e12] border border-white/[0.08] text-neutral-300">
+            <span className="px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-[#a3a9b8]">
               Spatial Mind Maps
             </span>
-            <span className="px-3 py-1.5 rounded-lg bg-[#0d0e12] border border-white/[0.08] text-neutral-300">
+            <span className="px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-[#a3a9b8]">
               16:9 Presentation Frames
             </span>
           </div>
         </div>
 
         {/* Interactive Infinite Canvas Mockup */}
-        <div className="relative rounded-2xl md:rounded-3xl border border-white/[0.1] bg-[#0d0e12] shadow-mockup overflow-hidden memorable-rim-light">
+        <div className="relative rounded-xl border border-white/[0.08] bg-[#07080d] shadow-sm overflow-hidden">
           {/* Canvas Top Bar */}
-          <div className="flex items-center justify-between h-12 px-4 sm:px-6 bg-[#08090c] border-b border-white/[0.08]">
+          <div className="flex items-center justify-between h-11 px-4 bg-[#11141c] border-b border-white/[0.08]">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D7AFFF]" />
-              <span className="text-xs font-medium font-mono text-[#fafaf9]">Canvas: Strategic Knowledge Map</span>
-              <span className="text-xs text-neutral-500 font-mono hidden sm:inline">| 24 Blocks Connected</span>
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8]" />
+              <span className="text-xs font-mono text-[#eef0f5]">Canvas: Strategic Architecture Map</span>
+              <span className="text-xs text-[#7a8296] font-mono hidden sm:inline">| 24 Blocks Connected</span>
             </div>
 
             {/* Canvas Zoom & Tool Controls */}
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1 bg-black border border-white/[0.08] rounded-lg px-2 py-1 text-xs font-mono text-neutral-400">
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 bg-[#07080d] border border-white/[0.08] rounded-md px-2 py-0.5 text-xs font-mono text-[#a3a9b8]">
                 <button
                   onClick={() => setZoom((z) => Math.max(50, z - 10))}
-                  className="hover:text-white px-1 font-bold"
+                  className="hover:text-white px-1 font-mono"
                 >
                   -
                 </button>
-                <span className="px-1 text-white">{zoom}%</span>
+                <span className="px-1 text-[#eef0f5] tabular-nums">{zoom}%</span>
                 <button
                   onClick={() => setZoom((z) => Math.min(150, z + 10))}
-                  className="hover:text-white px-1 font-bold"
+                  className="hover:text-white px-1 font-mono"
                 >
                   +
                 </button>
@@ -103,9 +98,9 @@ export default function InfiniteCanvasSection() {
 
               <button
                 onClick={() => setZoom(100)}
-                className="hidden sm:inline-block px-2.5 py-1 text-xs font-mono text-neutral-400 hover:text-white bg-black border border-white/[0.08] rounded-lg"
+                className="hidden sm:inline-block px-2 py-0.5 text-xs font-mono text-[#7a8296] hover:text-[#eef0f5] bg-[#07080d] border border-white/[0.08] rounded-md"
               >
-                Reset Zoom
+                Reset
               </button>
             </div>
           </div>

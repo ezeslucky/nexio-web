@@ -57,23 +57,23 @@ export default function MetricsTestimonials() {
 
   return (
     <motion.section
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="py-24 md:py-32 bg-[#000000] relative border-t border-white/[0.08] overflow-hidden"
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="py-24 md:py-32 bg-[#0b0d14] relative border-t border-white/[0.08] overflow-hidden"
     >
       <div className="strand-container">
         {/* Metric Stats Banner */}
         <div className="mb-20">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-8 rounded-2xl bg-[#0d0e12] border border-white/[0.08] memorable-rim-light">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 sm:p-8 rounded-xl bg-[#11141c] border border-white/[0.08] shadow-sm">
             {stats.map((stat, i) => (
               <div key={i} className="space-y-1 sm:space-y-2 border-r border-white/[0.08] last:border-r-0 pr-4">
-                <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8] font-mono tracking-tight">
+                <div className="text-3xl sm:text-4xl md:text-5xl font-normal text-[#eef0f5] font-mono tracking-tight tabular-nums">
                   {stat.value}
                 </div>
-                <div className="text-sm font-semibold font-mono text-[#fafaf9]">{stat.label}</div>
-                <p className="text-xs text-neutral-400 font-mono line-clamp-2 leading-relaxed">
+                <div className="text-xs font-medium font-mono text-[#a3a9b8]">{stat.label}</div>
+                <p className="text-xs text-[#7a8296] line-clamp-2 leading-relaxed">
                   {stat.description}
                 </p>
               </div>
@@ -82,18 +82,17 @@ export default function MetricsTestimonials() {
         </div>
 
         {/* Section Header */}
-        <div className="max-w-3xl mb-12 md:mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/30 text-xs font-mono text-[#38bdf8] tracking-wider uppercase">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
-            <span>TESTIMONIALS &amp; IMPACT</span>
+        <div className="max-w-3xl mb-12 md:mb-16 space-y-3">
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-xs font-mono text-[#a3a9b8]">
+            <span>Verified developer impact</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9]">
-            Loved by Technical Builders &amp;{" "}
-            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
-              High-Velocity Teams.
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.03em] text-[#eef0f5]">
+            Loved by technical builders &amp;{" "}
+            <span className="font-serif italic font-normal text-[#a3a9b8]">
+              high-velocity teams.
             </span>
           </h2>
-          <p className="text-sm md:text-base text-neutral-400 font-mono leading-relaxed">
+          <p className="text-sm md:text-base text-[#a3a9b8] leading-relaxed">
             See how forward-thinking engineering organizations and product leaders build their knowledge operating systems on Nexio.
           </p>
         </div>
@@ -103,28 +102,28 @@ export default function MetricsTestimonials() {
           {testimonials.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="p-6 sm:p-7 rounded-2xl bg-[#0d0e12] border border-white/[0.08] hover:border-white/20 transition-all flex flex-col justify-between shadow-card hover:shadow-cardHover"
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              className="p-6 sm:p-7 rounded-xl bg-[#11141c] border border-white/[0.08] hover:border-white/20 transition-colors flex flex-col justify-between shadow-sm"
             >
               <div>
-                <Quote className="w-6 h-6 text-[#D7AFFF]/40 mb-4" />
-                <p className="text-sm text-neutral-300 font-mono leading-relaxed mb-6">
+                <Quote className="w-5 h-5 text-[#7a8296] mb-4" />
+                <p className="text-sm text-[#a3a9b8] leading-relaxed mb-6 font-normal">
                   &quot;{item.quote}&quot;
                 </p>
               </div>
 
               <div className="pt-4 border-t border-white/[0.08] flex items-center gap-3">
                 <div
-                  className={`w-9 h-9 rounded-full ${item.avatarBg} font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-sm`}
+                  className="w-8 h-8 rounded-full bg-[#1a1e28] text-[#eef0f5] border border-white/[0.08] font-mono text-xs font-medium flex items-center justify-center flex-shrink-0"
                 >
                   {item.avatar}
                 </div>
                 <div>
-                  <div className="text-xs font-semibold font-mono text-[#fafaf9]">{item.name}</div>
-                  <div className="text-[11px] font-mono text-neutral-500">{item.title}</div>
+                  <div className="text-xs font-medium text-[#eef0f5]">{item.name}</div>
+                  <div className="text-[11px] font-mono text-[#7a8296]">{item.title}</div>
                 </div>
               </div>
             </motion.div>

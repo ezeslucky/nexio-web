@@ -71,39 +71,33 @@ export default function MemorableWorkflowSection() {
   };
 
   return (
-    <section className="relative py-24 md:py-36 bg-[#000000] text-white overflow-hidden border-t border-white/10 select-none">
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#FF9367]/10 blur-[150px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#B19FFF]/12 blur-[160px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 right-1/3 w-[400px] h-[400px] bg-[#38bdf8]/10 blur-[140px] rounded-full pointer-events-none" />
-
+    <section className="relative py-24 md:py-32 bg-[#0b0d14] text-[#eef0f5] overflow-hidden border-t border-white/[0.08] select-none">
       <div className="strand-container relative z-10">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-center text-center max-w-3xl mx-auto mb-16 md:mb-20"
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col items-center text-center max-w-3xl mx-auto mb-14 md:mb-18"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/15 text-xs font-mono tracking-widest uppercase text-zinc-300 mb-4 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF9367] animate-pulse" />
-            <span>PROCEDURAL MEMORY FOR WORKSPACES &amp; AGENTS</span>
+          <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-xs font-mono text-[#a3a9b8] mb-3">
+            <span>Procedural execution engine</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] leading-[1.08] text-white mb-4">
-            Agents That Get Better{" "}
-            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#FF9367] via-[#D7AFFF] to-[#38bdf8]">
-              With Every Run.
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-normal tracking-[-0.03em] leading-[1.08] text-[#eef0f5] mb-4">
+            Agents that get better{" "}
+            <span className="font-serif italic font-normal text-[#a3a9b8]">
+              with every run.
             </span>
           </h2>
 
-          <p className="text-base sm:text-lg text-zinc-400 font-normal leading-relaxed max-w-2xl">
-            Nexio records the exact tool calls, canvas mutations, and verified procedures an agent takes. Next time a similar prompt arrives, it recalls the plan in ~60ms.
+          <p className="text-sm md:text-base text-[#a3a9b8] leading-relaxed max-w-2xl">
+            Nexio records the exact tool calls, canvas mutations, and verified procedures an agent executes. Next time a similar prompt arrives, it replays the verified plan in ~60ms.
           </p>
 
           {/* Step Pill Tabs */}
-          <div className="mt-8 flex items-center justify-center gap-3 sm:gap-6 bg-zinc-950/80 p-1.5 rounded-full border border-white/15 backdrop-blur-xl">
+          <div className="mt-8 flex items-center justify-center gap-2 bg-[#11141c] p-1 rounded-lg border border-white/[0.08]">
             {steps.map((s, idx) => {
               const isActive = activeStep === idx;
               return (
@@ -111,15 +105,15 @@ export default function MemorableWorkflowSection() {
                   key={s.num}
                   type="button"
                   onClick={() => setActiveStep(idx as 0 | 1 | 2)}
-                  className={`flex items-center gap-2 px-4 py-1.5 rounded-full font-mono text-xs transition-all duration-200 cursor-pointer ${
+                  className={`flex items-center gap-2 px-3.5 py-1.5 rounded-md font-mono text-xs transition-colors cursor-pointer ${
                     isActive
-                      ? "bg-white text-black font-semibold shadow-[0_2px_12px_rgba(255,255,255,0.2)] scale-[1.02]"
-                      : "text-zinc-400 hover:text-white"
+                      ? "bg-[#1a1e28] text-[#eef0f5] font-medium"
+                      : "text-[#7a8296] hover:text-[#eef0f5]"
                   }`}
                 >
                   <span
                     className={`w-1.5 h-1.5 rounded-full ${
-                      isActive ? "bg-black" : "bg-zinc-600"
+                      isActive ? "bg-[#38bdf8]" : "bg-white/20"
                     }`}
                   />
                   <span>{s.num}</span>
@@ -134,29 +128,29 @@ export default function MemorableWorkflowSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Interactive Terminal & Graph Simulator */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 w-full"
           >
-            <div className="w-full p-2.5 sm:p-4 rounded-2xl bg-zinc-950/90 backdrop-blur-2xl border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.95),inset_0_1px_2px_rgba(255,255,255,0.35),inset_0_-1px_2px_rgba(0,0,0,0.8)] transition-all duration-300">
+            <div className="w-full p-2.5 sm:p-4 rounded-xl bg-[#07080d] border border-white/[0.08] shadow-sm">
               {/* Terminal Window Chrome */}
-              <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#090a0d] border border-white/10 mb-3 text-xs font-mono text-zinc-400">
+              <div className="flex items-center justify-between px-3.5 py-2 rounded-lg bg-[#11141c] border border-white/[0.08] mb-3 text-xs font-mono text-[#a3a9b8]">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#f43f5e]/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]/80" />
-                  <span className="ml-2 text-zinc-300 font-medium">nexio-agent-daemon</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <span className="ml-2 text-[#eef0f5] font-medium">nexio-agent-daemon</span>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#38bdf8]">
+                  <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-white/5 border border-white/[0.08] text-[#a3a9b8]">
                     {steps[activeStep].badge}
                   </span>
                   <button
                     onClick={() => handleCopy(steps[activeStep].terminalCmd)}
-                    className="p-1 rounded hover:bg-white/10 text-zinc-400 hover:text-white transition-colors"
+                    className="p-1 rounded hover:bg-white/5 text-[#7a8296] hover:text-[#eef0f5] transition-colors"
                     title="Copy command"
                   >
                     {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -165,10 +159,7 @@ export default function MemorableWorkflowSection() {
               </div>
 
               {/* Terminal Body with Dynamic Typing & Execution */}
-              <div className="relative aspect-[16/11] bg-[#060608] rounded-xl p-5 font-mono text-xs leading-relaxed overflow-hidden border border-white/5 shadow-inner">
-                {/* Background glow radial */}
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,147,103,0.06)_0%,transparent_60%)] pointer-events-none" />
-
+              <div className="relative aspect-[16/11] bg-[#07080d] rounded-lg p-5 font-mono text-xs leading-relaxed overflow-hidden border border-white/[0.05]">
                 <AnimatePresence mode="wait">
                   {activeStep === 0 && (
                     <motion.div
@@ -179,25 +170,25 @@ export default function MemorableWorkflowSection() {
                       transition={{ duration: 0.3 }}
                       className="space-y-3"
                     >
-                      <div className="flex items-center text-zinc-300">
-                        <span className="text-zinc-500 mr-2">$</span>
+                      <div className="flex items-center text-[#eef0f5]">
+                        <span className="text-[#7a8296] mr-2">$</span>
                         <span className="text-[#38bdf8]">curl -fsSL https://get.technexio.me | sh</span>
                       </div>
-                      <div className="text-zinc-400 text-[11px] space-y-1 pt-1">
+                      <div className="text-[#a3a9b8] text-[11px] space-y-1 pt-1">
                         <div className="text-emerald-400 flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>Installed Nexio Procedural Engine v2.4.0 (/usr/local/bin/nexio)</span>
                         </div>
                         <div>Detecting active agent environments...</div>
-                        <div className="pl-3 text-zinc-300 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FF9367]" />
+                        <div className="pl-3 text-[#eef0f5] flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           <span>Claude Code harness: connected (/Users/dev/.claude)</span>
                         </div>
-                        <div className="pl-3 text-zinc-300 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#D7AFFF]" />
+                        <div className="pl-3 text-[#eef0f5] flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           <span>Cursor AI IDE: extension hooked</span>
                         </div>
-                        <div className="pl-3 text-zinc-300 flex items-center gap-2">
+                        <div className="pl-3 text-[#eef0f5] flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
                           <span>Antigravity / Codex tool harness: active</span>
                         </div>

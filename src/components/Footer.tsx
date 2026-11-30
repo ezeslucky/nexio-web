@@ -19,36 +19,36 @@ export default function Footer() {
   };
 
   return (
-    <footer id="footer" className="bg-[#080706] border-t border-[#292524] pt-16 pb-12 text-xs text-[#a6a09b]">
+    <footer id="footer" className="bg-[#07080d] border-t border-white/[0.08] pt-16 pb-12 text-xs text-[#a3a9b8]">
       <div className="strand-container">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#292524]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/[0.08]">
           {/* Brand Info & Newsletter (Col 1-2) */}
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="inline-block">
               <NexioLogo size="md" />
             </Link>
 
-            <p className="text-xs text-[#a6a09b] max-w-sm leading-relaxed">
-              Nexio is the next-generation workspace, knowledge operating system, and AI automation engine. One infinite canvas for writing, planning, and intelligent systems.
+            <p className="text-xs text-[#7a8296] max-w-sm leading-relaxed">
+              Nexio is a local-first system architecture studio and spatial knowledge workspace. One infinite canvas for system specifications, diagrams, and deterministic automation.
             </p>
 
-            {/* System Status Pill from Strand */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#141210] border border-[#292524] text-[11px] font-mono text-[#fafaf9]">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            {/* System Status Pill */}
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#11141c] border border-white/[0.08] text-[11px] font-mono text-[#a3a9b8]">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               <span>All systems operational</span>
-              <span className="text-[#78716c]">·</span>
-              <span className="text-emerald-400 font-semibold">99.98% Uptime</span>
+              <span className="text-[#7a8296]">·</span>
+              <span className="text-emerald-400 font-medium">99.98% Uptime</span>
             </div>
 
             {/* Newsletter Subscription */}
             <div className="pt-2">
-              <div className="text-xs font-semibold text-[#fafaf9] mb-1.5">
-                Updates on new releases &amp; AI nodes
+              <div className="text-xs font-medium text-[#eef0f5] mb-1.5">
+                Technical releases &amp; RFC updates
               </div>
               {subscribed ? (
-                <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center gap-2 text-xs">
+                <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center gap-2 text-xs font-mono">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>You are subscribed to Nexio releases.</span>
+                  <span>Subscribed to releases.</span>
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="flex gap-2 max-w-sm">
@@ -59,13 +59,13 @@ export default function Footer() {
                     aria-label="Developer email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="developer@company.com"
+                    placeholder="architect@domain.com"
                     required
-                    className="flex-1 px-3 py-2 rounded-xl bg-[#141210] border border-[#292524] text-xs text-[#fafaf9] placeholder-[#78716c] focus:outline-none focus:border-indigo-500"
+                    className="flex-1 px-3 py-1.5 rounded-lg bg-[#11141c] border border-white/[0.08] text-xs text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-white/20 font-mono"
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 rounded-lg bg-[#eef0f5] text-[#0b0d14] hover:bg-white font-medium font-mono text-xs transition-colors flex items-center gap-1.5"
                   >
                     <span>Subscribe</span>
                     <Send className="w-3 h-3" />
