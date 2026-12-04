@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { DiagramNode, DiagramGroup, DiagramEdge } from "@/types/diagram";
 import {
   Layers,
@@ -49,29 +50,35 @@ export default function DiagramLayersPanel({
   );
 
   return (
-    <div className="absolute top-20 left-4 bottom-8 w-72 z-30 flex flex-col rounded-2xl bg-[#141210]/95 border border-[#292524] shadow-2xl backdrop-blur-2xl overflow-hidden animate-in fade-in slide-in-from-left-4 duration-200">
+    <motion.div
+      initial={{ opacity: 0, x: -24, rotateY: 12 }}
+      animate={{ opacity: 1, x: 0, rotateY: 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformPerspective: 1200, transformStyle: "preserve-3d" }}
+      className="absolute top-20 left-4 bottom-8 w-72 z-30 flex flex-col rounded-2xl bg-white/95 border border-orange-200 shadow-2xl surface-3d backdrop-blur-2xl overflow-hidden"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between p-3.5 border-b border-[#292524] bg-[#161412]">
+      <div className="flex items-center justify-between p-3.5 border-b border-orange-100 bg-[#fff7ed]">
         <div className="flex items-center gap-2">
-          <Layers className="w-4 h-4 text-cyan-400" />
-          <span className="text-xs font-semibold text-[#fafaf9]">Layers &amp; Elements</span>
+          <Layers className="w-4 h-4 text-orange-600" />
+          <span className="text-xs font-semibold text-[#1c1917]">Layers &amp; Elements</span>
         </div>
         <button
           onClick={onClose}
-          className="p-1 rounded-lg text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+          className="p-1 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
         >
           <X className="w-3.5 h-3.5" />
         </button>
       </div>
 
       {/* Filter search */}
-      <div className="p-2.5 border-b border-[#292524] bg-[#0c0a09]">
+      <div className="p-2.5 border-b border-orange-100 bg-[#fffaf5]">
         <input
           type="text"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Filter layers..."
-          className="w-full bg-[#141210] border border-[#292524] rounded-lg px-2.5 py-1 text-xs text-[#fafaf9] placeholder-[#78716c] focus:outline-none"
+          className="w-full bg-white border border-orange-200 rounded-lg px-2.5 py-1 text-xs text-[#1c1917] placeholder-[#a8a29e] focus:outline-none focus:border-orange-400"
         />
       </div>
 
@@ -80,8 +87,8 @@ export default function DiagramLayersPanel({
         {/* Groups */}
         {groups.map((g) => (
           <div key={g.id} className="mb-2">
-            <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#181614] text-[#a6a09b] font-medium text-[11px]">
-              <Folder className="w-3.5 h-3.5 text-indigo-400" />
+            <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-[#fff7ed] text-[#57534e] font-medium text-[11px] border border-orange-200/70">
+              <Folder className="w-3.5 h-3.5 text-orange-500" />
               <span className="truncate flex-1">{g.title}</span>
               <span className="text-[10px] font-mono text-[#78716c]">
                 {g.childrenNodeIds.length}
@@ -103,20 +110,20 @@ export default function DiagramLayersPanel({
               onClick={() => onSelectNode(n.id)}
               className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-colors ${
                 isSelected
-                  ? "bg-indigo-600/20 text-white border border-indigo-500/40"
-                  : "text-[#d4d4d8] hover:bg-[#1f1c19]"
+                  ? "bg-orange-50 text-orange-700 border border-orange-300"
+                  : "text-[#1c1917] hover:bg-[#fff7ed]"
               }`}
             >
               <div className="flex items-center gap-2 truncate">
-                <Box className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <Box className="w-3.5 h-3.5 text-orange-500 shrink-0" />
                 <span className="truncate">{n.title}</span>
               </div>
 
               <div className="flex items-center gap-1 shrink-0" onClick={(e) => e.stopPropagation()}>
                 <button
                   onClick={() => onToggleLock(n.id)}
-                  className={`p-1 rounded hover:bg-white/10 ${
-                    n.locked ? "text-amber-400" : "text-[#78716c]"
+                  className={`p-1 rounded hover:bg-orange-100 ${
+                    n.locked ? "text-amber-600" : "text-[#78716c]"
                   }`}
                   title={n.locked ? "Unlock component" : "Lock component"}
                 >
@@ -124,8 +131,8 @@ export default function DiagramLayersPanel({
                 </button>
                 <button
                   onClick={() => onToggleHide(n.id)}
-                  className={`p-1 rounded hover:bg-white/10 ${
-                    n.hidden ? "text-rose-400" : "text-[#78716c]"
+                  className={`p-1 rounded hover:bg-orange-100 ${
+                    n.hidden ? "text-rose-600" : "text-[#78716c]"
                   }`}
                   title={n.hidden ? "Show component" : "Hide component"}
                 >
@@ -143,14 +150,14 @@ export default function DiagramLayersPanel({
         {edges.map((e) => (
           <div
             key={e.id}
-            className="flex items-center gap-2 p-1.5 rounded text-[11px] text-[#a6a09b]"
+            className="flex items-center gap-2 p-1.5 rounded text-[11px] text-[#57534e]"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
             <span className="truncate">{e.label || `${e.source} → ${e.target}`}</span>
           </div>
         ))}
       </div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { DiagramNode } from "@/types/diagram";
 import { MapPin, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -32,14 +33,21 @@ export default function DiagramMinimap({ nodes, pan, zoom }: DiagramMinimapProps
   const scale = Math.min(scaleX, scaleY);
 
   return (
-    <div className="absolute bottom-4 right-4 z-20 rounded-xl bg-[#141210]/90 border border-[#292524] shadow-2xl backdrop-blur-md overflow-hidden">
-      <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-[#292524] bg-[#161412]">
-        <span className="text-[10px] font-mono font-semibold text-[#a6a09b] uppercase tracking-wider">
+    <motion.div
+      initial={{ opacity: 0, y: 16, rotateX: 12 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+      whileHover={{ scale: 1.03, rotateX: 4, rotateY: -4 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformPerspective: 800, transformStyle: "preserve-3d" }}
+      className="absolute bottom-4 right-4 z-20 rounded-xl bg-white/95 border border-orange-200/80 shadow-xl surface-3d backdrop-blur-md overflow-hidden"
+    >
+      <div className="flex items-center justify-between px-2.5 py-1.5 border-b border-orange-100 bg-[#fff7ed]">
+        <span className="text-[10px] font-mono font-semibold text-[#57534e] uppercase tracking-wider">
           Overview
         </span>
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="text-[#a6a09b] hover:text-[#fafaf9] p-0.5"
+          className="text-[#78716c] hover:text-[#1c1917] p-0.5"
         >
           {collapsed ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
         </button>
@@ -48,7 +56,7 @@ export default function DiagramMinimap({ nodes, pan, zoom }: DiagramMinimapProps
       {!collapsed && (
         <div
           style={{ width: `${mapWidth}px`, height: `${mapHeight}px` }}
-          className="relative bg-[#0c0a09] overflow-hidden"
+          className="relative bg-[#fffaf5] overflow-hidden"
         >
           {/* Render scaled node boxes */}
           {nodes.map((n) => {
@@ -66,7 +74,7 @@ export default function DiagramMinimap({ nodes, pan, zoom }: DiagramMinimapProps
                   width: `${nw}px`,
                   height: `${nh}px`,
                 }}
-                className="absolute rounded-[2px] bg-indigo-500/60 border border-indigo-400/80"
+                className="absolute rounded-[2px] bg-orange-400/70 border border-orange-500"
               />
             );
           })}
@@ -79,11 +87,11 @@ export default function DiagramMinimap({ nodes, pan, zoom }: DiagramMinimapProps
               width: `${Math.min((800 / zoom) * scale, mapWidth)}px`,
               height: `${Math.min((600 / zoom) * scale, mapHeight)}px`,
             }}
-            className="absolute border border-white/60 bg-white/10 pointer-events-none rounded-[2px]"
+            className="absolute border border-orange-600/70 bg-orange-500/10 pointer-events-none rounded-[2px]"
           />
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }
 

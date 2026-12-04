@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { DiagramDocument } from "@/types/diagram";
 import {
   convertSqlToErd,
@@ -194,19 +195,25 @@ services:
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-2xl rounded-2xl bg-[#141210] border border-[#292524] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/45 backdrop-blur-md perspective-1200">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, rotateX: 12, y: 18 }}
+        animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative w-full max-w-2xl rounded-2xl bg-white border border-orange-200 shadow-2xl surface-3d overflow-hidden flex flex-col max-h-[85vh]"
+      >
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-4 border-b border-[#292524] bg-[#161412]">
+        <div className="flex items-center justify-between p-4 border-b border-orange-100 bg-[#fff7ed]">
           <div className="flex items-center gap-2.5">
-            <div className="p-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-indigo-400">
+            <div className="p-1.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-600">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-[#fafaf9]">
+              <h2 className="text-sm font-semibold text-[#1c1917]">
                 Import &amp; Convert to Diagram
               </h2>
-              <p className="text-xs text-[#a6a09b]">
+              <p className="text-xs text-[#57534e]">
                 Auto-convert codebases, schemas, Terraform, images &amp; specs into editable diagrams
               </p>
             </div>
@@ -214,14 +221,14 @@ services:
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#201d1a] transition-colors"
+            className="p-1.5 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Tab Strip */}
-        <div className="flex border-b border-[#292524] bg-[#0c0a09] overflow-x-auto no-scrollbar text-xs">
+        <div className="flex border-b border-orange-100 bg-[#fffaf5] overflow-x-auto no-scrollbar text-xs">
           {tabs.map((t) => {
             const Icon = t.icon;
             const isActive = activeTab === t.id;
@@ -231,8 +238,8 @@ services:
                 onClick={() => setActiveTab(t.id)}
                 className={`flex items-center gap-2 px-3.5 py-2.5 border-b-2 font-medium whitespace-nowrap transition-all ${
                   isActive
-                    ? "border-indigo-500 text-indigo-400 bg-indigo-500/5"
-                    : "border-transparent text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#141210]"
+                    ? "border-orange-500 text-orange-600 bg-orange-50/70"
+                    : "border-transparent text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50/40"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -243,10 +250,10 @@ services:
         </div>
 
         {/* Tab Content */}
-        <div className="flex-1 overflow-y-auto p-5 text-xs text-[#d4d4d8] space-y-4">
+        <div className="flex-1 overflow-y-auto p-5 text-xs text-[#1c1917] space-y-4">
           {activeTab === "git" && (
             <div className="space-y-3">
-              <div className="text-xs text-[#a6a09b]">
+              <div className="text-xs text-[#57534e]">
                 Enter any public GitHub repository URL or choose a pre-configured architecture:
               </div>
               <input
@@ -254,32 +261,32 @@ services:
                 value={repoUrl}
                 onChange={(e) => setRepoUrl(e.target.value)}
                 placeholder="https://github.com/owner/repository"
-                className="w-full bg-[#0c0a09] border border-[#292524] rounded-xl px-3.5 py-2.5 text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                className="w-full bg-[#fffaf5] border border-orange-200 rounded-xl px-3.5 py-2.5 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
               />
               <div className="flex items-center gap-2 pt-1 text-[11px] text-[#78716c]">
                 <span>Sample Repos:</span>
                 <button
                   onClick={() => setRepoUrl("https://github.com/expressjs/express")}
-                  className="hover:text-indigo-400 underline"
+                  className="hover:text-orange-600 underline"
                 >
                   expressjs/express
                 </button>
                 <span>·</span>
                 <button
                   onClick={() => setRepoUrl("https://github.com/vercel/next.js")}
-                  className="hover:text-indigo-400 underline"
+                  className="hover:text-orange-600 underline"
                 >
                   vercel/next.js
                 </button>
                 <span>·</span>
                 <button
                   onClick={() => setRepoUrl("https://github.com/langchain-ai/langchain")}
-                  className="hover:text-indigo-400 underline"
+                  className="hover:text-orange-600 underline"
                 >
                   langchain
                 </button>
               </div>
-              <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs">
+              <div className="p-3 rounded-xl bg-orange-50 border border-orange-200 text-orange-800 text-xs">
                 AI will inspect folder hierarchy, controller endpoints, Prisma/TypeORM data models, and dependencies to synthesize an interactive topology diagram.
               </div>
             </div>
@@ -287,99 +294,99 @@ services:
 
           {activeTab === "sql" && (
             <div className="space-y-2">
-              <label className="text-xs text-[#a6a09b]">
+              <label className="text-xs text-[#57534e]">
                 Paste PostgreSQL / MySQL / SQLite DDL CREATE TABLE statements:
               </label>
               <textarea
                 value={sqlText}
                 onChange={(e) => setSqlText(e.target.value)}
                 rows={10}
-                className="w-full p-3 bg-[#0c0a09] border border-[#292524] rounded-xl font-mono text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                className="w-full p-3 bg-[#1c1917] border border-orange-950/20 rounded-xl font-mono text-xs text-amber-100 focus:outline-none focus:border-orange-500"
               />
             </div>
           )}
 
           {activeTab === "terraform" && (
             <div className="space-y-2">
-              <label className="text-xs text-[#a6a09b]">
+              <label className="text-xs text-[#57534e]">
                 Paste Terraform / OpenTofu HCL resource blocks:
               </label>
               <textarea
                 value={tfText}
                 onChange={(e) => setTfText(e.target.value)}
                 rows={10}
-                className="w-full p-3 bg-[#0c0a09] border border-[#292524] rounded-xl font-mono text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                className="w-full p-3 bg-[#1c1917] border border-orange-950/20 rounded-xl font-mono text-xs text-amber-100 focus:outline-none focus:border-orange-500"
               />
             </div>
           )}
 
           {activeTab === "yaml" && (
             <div className="space-y-2">
-              <label className="text-xs text-[#a6a09b]">
+              <label className="text-xs text-[#57534e]">
                 Paste Docker Compose or Kubernetes Manifest YAML:
               </label>
               <textarea
                 value={yamlText}
                 onChange={(e) => setYamlText(e.target.value)}
                 rows={10}
-                className="w-full p-3 bg-[#0c0a09] border border-[#292524] rounded-xl font-mono text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                className="w-full p-3 bg-[#1c1917] border border-orange-950/20 rounded-xl font-mono text-xs text-amber-100 focus:outline-none focus:border-orange-500"
               />
             </div>
           )}
 
           {activeTab === "image" && (
             <div className="space-y-3">
-              <div className="border-2 border-dashed border-[#292524] hover:border-indigo-500/50 rounded-xl p-8 text-center cursor-pointer transition-colors bg-[#0c0a09]/50">
-                <ImageIcon className="w-8 h-8 text-indigo-400 mx-auto mb-2" />
-                <div className="font-semibold text-xs text-[#fafaf9]">
+              <div className="border-2 border-dashed border-orange-200 hover:border-orange-400 rounded-xl p-8 text-center cursor-pointer transition-colors bg-[#fffaf5]">
+                <ImageIcon className="w-8 h-8 text-orange-500 mx-auto mb-2" />
+                <div className="font-semibold text-xs text-[#1c1917]">
                   Upload Architecture Screenshot / Whiteboard Image
                 </div>
                 <div className="text-[11px] text-[#78716c] mt-1">
                   Supports PNG, JPG, WebP. AI vision converts boxes and arrows into interactive vector nodes.
                 </div>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#181614] border border-[#292524] text-[11px] font-mono">
-                <span className="text-[#a6a09b]">Selected image:</span>
-                <span className="text-indigo-400">{imageFileName}</span>
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#fff7ed] border border-orange-200 text-[11px] font-mono">
+                <span className="text-[#57534e]">Selected image:</span>
+                <span className="text-orange-600">{imageFileName}</span>
               </div>
             </div>
           )}
 
           {activeTab === "pdf" && (
             <div className="space-y-3">
-              <div className="border-2 border-dashed border-[#292524] hover:border-indigo-500/50 rounded-xl p-8 text-center cursor-pointer transition-colors bg-[#0c0a09]/50">
-                <FileText className="w-8 h-8 text-cyan-400 mx-auto mb-2" />
-                <div className="font-semibold text-xs text-[#fafaf9]">
+              <div className="border-2 border-dashed border-orange-200 hover:border-orange-400 rounded-xl p-8 text-center cursor-pointer transition-colors bg-[#fffaf5]">
+                <FileText className="w-8 h-8 text-amber-600 mx-auto mb-2" />
+                <div className="font-semibold text-xs text-[#1c1917]">
                   Upload PDF System Architecture Document
                 </div>
                 <div className="text-[11px] text-[#78716c] mt-1">
                   Extracts architectural requirements and topologies into editable diagrams.
                 </div>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#181614] border border-[#292524] text-[11px] font-mono">
-                <span className="text-[#a6a09b]">Document:</span>
-                <span className="text-cyan-400">{pdfFileName}</span>
+              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-[#fff7ed] border border-orange-200 text-[11px] font-mono">
+                <span className="text-[#57534e]">Document:</span>
+                <span className="text-amber-700">{pdfFileName}</span>
               </div>
             </div>
           )}
 
           {activeTab === "markdown" && (
             <div className="space-y-2">
-              <label className="text-xs text-[#a6a09b]">
+              <label className="text-xs text-[#57534e]">
                 Paste Mermaid DSL syntax or Markdown bullet diagrams:
               </label>
               <textarea
                 value={markdownText}
                 onChange={(e) => setMarkdownText(e.target.value)}
                 rows={10}
-                className="w-full p-3 bg-[#0c0a09] border border-[#292524] rounded-xl font-mono text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                className="w-full p-3 bg-[#1c1917] border border-orange-950/20 rounded-xl font-mono text-xs text-amber-100 focus:outline-none focus:border-orange-500"
               />
             </div>
           )}
 
           {activeTab === "json" && (
             <div className="space-y-2">
-              <label className="text-xs text-[#a6a09b]">
+              <label className="text-xs text-[#57534e]">
                 Paste Diagram JSON Schema definition:
               </label>
               <textarea
@@ -387,28 +394,28 @@ services:
                 onChange={(e) => setJsonText(e.target.value)}
                 placeholder='{ "title": "Custom Diagram", "nodes": [], "edges": [] }'
                 rows={10}
-                className="w-full p-3 bg-[#0c0a09] border border-[#292524] rounded-xl font-mono text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                className="w-full p-3 bg-[#1c1917] border border-orange-950/20 rounded-xl font-mono text-xs text-amber-100 focus:outline-none focus:border-orange-500"
               />
             </div>
           )}
         </div>
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between p-4 border-t border-[#292524] bg-[#161412]">
-          <span className="text-[11px] text-[#a6a09b]">
+        <div className="flex items-center justify-between p-4 border-t border-orange-100 bg-[#fff7ed]">
+          <span className="text-[11px] text-[#57534e]">
             All imported diagrams remain 100% visually editable.
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={onClose}
-              className="px-3.5 py-2 rounded-xl text-xs text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#201d1a] transition-colors"
+              className="px-3.5 py-2 rounded-xl text-xs text-[#57534e] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleConvert}
               disabled={isProcessing}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 transition-all disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-semibold shadow-lg shadow-orange-500/20 transition-all disabled:opacity-50"
             >
               {isProcessing ? (
                 <>
@@ -424,7 +431,7 @@ services:
             </button>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

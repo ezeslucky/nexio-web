@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { DiagramDocument } from "@/types/diagram";
 import {
   downloadSvg,
@@ -49,19 +50,25 @@ export default function DiagramExportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="relative w-full max-w-xl rounded-2xl bg-[#141210] border border-[#292524] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/45 backdrop-blur-md perspective-1200">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, rotateX: 12, y: 18 }}
+        animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative w-full max-w-xl rounded-2xl bg-white border border-orange-200 shadow-2xl surface-3d overflow-hidden"
+      >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-[#292524] bg-[#161412]">
+        <div className="flex items-center justify-between p-4 border-b border-orange-100 bg-[#fff7ed]">
           <div className="flex items-center gap-2">
-            <Share2 className="w-4 h-4 text-indigo-400" />
-            <span className="text-sm font-semibold text-[#fafaf9]">
+            <Share2 className="w-4 h-4 text-orange-600" />
+            <span className="text-sm font-semibold text-[#1c1917]">
               Export &amp; Share Diagram
             </span>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+            className="p-1 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -70,15 +77,15 @@ export default function DiagramExportModal({
         <div className="p-5 space-y-6">
           {/* Shareable Link Section */}
           <div>
-            <div className="text-xs font-semibold text-[#fafaf9] mb-1.5 flex items-center justify-between">
+            <div className="text-xs font-semibold text-[#1c1917] mb-1.5 flex items-center justify-between">
               <span>Shareable Cloud Link</span>
-              <div className="flex items-center gap-1 text-[11px] font-mono bg-[#0c0a09] border border-[#292524] p-0.5 rounded-lg">
+              <div className="flex items-center gap-1 text-[11px] font-mono bg-[#fff7ed] border border-orange-200 p-0.5 rounded-lg">
                 <button
                   onClick={() => setPermission("view")}
                   className={`px-2 py-0.5 rounded ${
                     permission === "view"
-                      ? "bg-indigo-600 text-white font-semibold"
-                      : "text-[#a6a09b] hover:text-[#fafaf9]"
+                      ? "bg-orange-500 text-white font-semibold"
+                      : "text-[#57534e] hover:text-[#1c1917]"
                   }`}
                 >
                   View-Only
@@ -87,8 +94,8 @@ export default function DiagramExportModal({
                   onClick={() => setPermission("edit")}
                   className={`px-2 py-0.5 rounded ${
                     permission === "edit"
-                      ? "bg-indigo-600 text-white font-semibold"
-                      : "text-[#a6a09b] hover:text-[#fafaf9]"
+                      ? "bg-orange-500 text-white font-semibold"
+                      : "text-[#57534e] hover:text-[#1c1917]"
                   }`}
                 >
                   Can Edit
@@ -101,11 +108,11 @@ export default function DiagramExportModal({
                 type="text"
                 readOnly
                 value={shareLink}
-                className="flex-1 bg-[#0c0a09] border border-[#292524] rounded-xl px-3 py-2 text-xs font-mono text-[#fafaf9] select-all focus:outline-none"
+                className="flex-1 bg-[#fffaf5] border border-orange-200 rounded-xl px-3 py-2 text-xs font-mono text-[#1c1917] select-all focus:outline-none"
               />
               <button
                 onClick={handleCopyLink}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-all shadow-md shadow-indigo-600/30"
+                className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-semibold transition-all shadow-md shadow-orange-500/20"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedLink ? "Copied" : "Copy"}</span>
@@ -118,7 +125,7 @@ export default function DiagramExportModal({
 
           {/* Download File Formats */}
           <div>
-            <div className="text-xs font-semibold text-[#fafaf9] mb-3">
+            <div className="text-xs font-semibold text-[#1c1917] mb-3">
               Download Production Assets
             </div>
 
@@ -126,56 +133,56 @@ export default function DiagramExportModal({
               {/* SVG Vector */}
               <button
                 onClick={() => downloadSvg(diagram)}
-                className="flex items-center gap-3 p-3 rounded-xl bg-[#181614] hover:bg-[#1f1c19] border border-[#292524] hover:border-indigo-500/40 text-left transition-all group"
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#fffaf5] hover:bg-[#fff7ed] border border-orange-200 hover:border-orange-400 text-left transition-all group"
               >
-                <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover:scale-105 transition-transform">
+                <div className="p-2 rounded-lg bg-orange-50 text-orange-600 group-hover:scale-105 transition-transform">
                   <Download className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#fafaf9]">SVG Vector</div>
-                  <div className="text-[10px] text-[#a6a09b]">Scalable, lossless</div>
+                  <div className="text-xs font-semibold text-[#1c1917]">SVG Vector</div>
+                  <div className="text-[10px] text-[#57534e]">Scalable, lossless</div>
                 </div>
               </button>
 
               {/* High-Res PNG */}
               <button
                 onClick={() => downloadPng(diagram)}
-                className="flex items-center gap-3 p-3 rounded-xl bg-[#181614] hover:bg-[#1f1c19] border border-[#292524] hover:border-violet-500/40 text-left transition-all group"
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#fffaf5] hover:bg-[#fff7ed] border border-orange-200 hover:border-amber-400 text-left transition-all group"
               >
-                <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400 group-hover:scale-105 transition-transform">
+                <div className="p-2 rounded-lg bg-amber-50 text-amber-600 group-hover:scale-105 transition-transform">
                   <ImageIcon className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#fafaf9]">High-Res PNG</div>
-                  <div className="text-[10px] text-[#a6a09b]">2x Retina raster</div>
+                  <div className="text-xs font-semibold text-[#1c1917]">High-Res PNG</div>
+                  <div className="text-[10px] text-[#57534e]">2x Retina raster</div>
                 </div>
               </button>
 
               {/* PDF Architecture Spec */}
               <button
                 onClick={() => downloadPdf(diagram)}
-                className="flex items-center gap-3 p-3 rounded-xl bg-[#181614] hover:bg-[#1f1c19] border border-[#292524] hover:border-cyan-500/40 text-left transition-all group"
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#fffaf5] hover:bg-[#fff7ed] border border-orange-200 hover:border-orange-400 text-left transition-all group"
               >
-                <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400 group-hover:scale-105 transition-transform">
+                <div className="p-2 rounded-lg bg-orange-50 text-orange-600 group-hover:scale-105 transition-transform">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#fafaf9]">PDF Architecture Doc</div>
-                  <div className="text-[10px] text-[#a6a09b]">Printable audit sheet</div>
+                  <div className="text-xs font-semibold text-[#1c1917]">PDF Architecture Doc</div>
+                  <div className="text-[10px] text-[#57534e]">Printable audit sheet</div>
                 </div>
               </button>
 
               {/* JSON Definition */}
               <button
                 onClick={() => downloadJson(diagram)}
-                className="flex items-center gap-3 p-3 rounded-xl bg-[#181614] hover:bg-[#1f1c19] border border-[#292524] hover:border-emerald-500/40 text-left transition-all group"
+                className="flex items-center gap-3 p-3 rounded-xl bg-[#fffaf5] hover:bg-[#fff7ed] border border-orange-200 hover:border-emerald-400 text-left transition-all group"
               >
-                <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:scale-105 transition-transform">
+                <div className="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:scale-105 transition-transform">
                   <FileCode className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-xs font-semibold text-[#fafaf9]">JSON Source</div>
-                  <div className="text-[10px] text-[#a6a09b]">Full data schema</div>
+                  <div className="text-xs font-semibold text-[#1c1917]">JSON Source</div>
+                  <div className="text-[10px] text-[#57534e]">Full data schema</div>
                 </div>
               </button>
             </div>
@@ -184,7 +191,7 @@ export default function DiagramExportModal({
             <div className="pt-2">
               <button
                 onClick={() => downloadMermaid(diagram)}
-                className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#181614] hover:bg-[#1f1c19] border border-[#292524] text-xs text-[#a6a09b] hover:text-[#fafaf9] transition-colors"
+                className="w-full flex items-center justify-between p-2.5 rounded-xl bg-[#fffaf5] hover:bg-[#fff7ed] border border-orange-200 text-xs text-[#57534e] hover:text-[#1c1917] transition-colors"
               >
                 <span>Download Mermaid DSL (.mmd)</span>
                 <Download className="w-3.5 h-3.5" />
@@ -192,7 +199,7 @@ export default function DiagramExportModal({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

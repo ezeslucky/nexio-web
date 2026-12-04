@@ -2,6 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  PerspectiveStage,
+  Tilt3DCard,
+  Layer3D,
+  Reveal3D,
+} from "./Motion3D";
 import {
   Sparkles,
   ShieldAlert,
@@ -141,77 +148,95 @@ export default function LoggingAuditSection() {
   const currentTab = tabs.find((t) => t.id === activeTab) || tabs[0];
 
   return (
-    <section id="logging-sentinel" className="py-24 md:py-32 bg-[#0a0807] relative border-t border-[#292524] overflow-hidden">
+    <section id="logging-sentinel" className="py-24 md:py-32 bg-gradient-to-b from-[#ffedd5]/55 via-white to-[#fff7ed] relative border-t border-orange-200/70 overflow-hidden">
       {/* Architectural Background Ambient Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-gradient-to-tr from-amber-600/10 via-indigo-600/10 to-transparent blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-gradient-to-tr from-orange-300/25 via-amber-200/20 to-transparent blur-[140px] pointer-events-none rounded-full" />
 
       <div className="strand-container relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs font-mono font-medium mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-orange-200 text-orange-700 text-xs font-mono font-medium mb-4 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-orange-500" />
             <span>NEW DEVELOPER CAPABILITY · REPO LOGGING SENTINEL</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9] leading-[1.12]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1c1917] leading-[1.12]">
             Detect logging blindspots before production strikes.
           </h2>
 
-          <p className="mt-4 text-base sm:text-lg text-[#a6a09b] leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#57534e] leading-relaxed">
             Developers don&apos;t always add logs at every critical failure point. Nexio analyzes your entire repository&apos;s control flow, identifies swallowed errors, unmonitored database transactions, and blind APIs, then generates reviewable code patches.
           </p>
         </div>
 
         {/* 4 Pillars Grid: How Sentinel Works */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-14">
-          <div className="p-5 rounded-2xl bg-[#12100e] border border-[#292524] space-y-2.5 hover:border-[#44403c] transition-all">
-            <div className="w-9 h-9 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
-              <FolderTree className="w-4 h-4" />
-            </div>
-            <h3 className="text-sm font-bold text-[#fafaf9]">Repository Analysis</h3>
-            <p className="text-xs text-[#a6a09b] leading-relaxed">
-              Connect a Git repo or upload a ZIP. Scans source files while safely excluding vendor dependencies, build outputs, and generated code.
-            </p>
-          </div>
+        <PerspectiveStage perspective={1400}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-14 preserve-3d">
+          <Reveal3D delay={0}>
+            <Tilt3DCard intensity={8} glowColor="rgba(249, 115, 22, 0.16)" className="h-full p-5 rounded-2xl bg-white border border-orange-200/80 space-y-2.5 hover:border-orange-300 transition-all">
+              <Layer3D z={14} className="space-y-2.5">
+                <div className="w-9 h-9 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center">
+                  <FolderTree className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-[#1c1917]">Repository Analysis</h3>
+                <p className="text-xs text-[#57534e] leading-relaxed">
+                  Connect a Git repo or upload a ZIP. Scans source files while safely excluding vendor dependencies, build outputs, and generated code.
+                </p>
+              </Layer3D>
+            </Tilt3DCard>
+          </Reveal3D>
 
-          <div className="p-5 rounded-2xl bg-[#12100e] border border-[#292524] space-y-2.5 hover:border-[#44403c] transition-all">
-            <div className="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center">
-              <AlertTriangle className="w-4 h-4" />
-            </div>
-            <h3 className="text-sm font-bold text-[#fafaf9]">Failure-Point Detection</h3>
-            <p className="text-xs text-[#a6a09b] leading-relaxed">
-              Does not spam logs everywhere. Pinpoints high-risk failure paths: swallowed catch blocks, DB rollbacks, retries, and unmonitored APIs.
-            </p>
-          </div>
+          <Reveal3D delay={0.07}>
+            <Tilt3DCard intensity={8} glowColor="rgba(244, 63, 94, 0.14)" className="h-full p-5 rounded-2xl bg-white border border-orange-200/80 space-y-2.5 hover:border-orange-300 transition-all">
+              <Layer3D z={14} className="space-y-2.5">
+                <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center">
+                  <AlertTriangle className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-[#1c1917]">Failure-Point Detection</h3>
+                <p className="text-xs text-[#57534e] leading-relaxed">
+                  Does not spam logs everywhere. Pinpoints high-risk failure paths: swallowed catch blocks, DB rollbacks, retries, and unmonitored APIs.
+                </p>
+              </Layer3D>
+            </Tilt3DCard>
+          </Reveal3D>
 
-          <div className="p-5 rounded-2xl bg-[#12100e] border border-[#292524] space-y-2.5 hover:border-[#44403c] transition-all">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
-              <Code2 className="w-4 h-4" />
-            </div>
-            <h3 className="text-sm font-bold text-[#fafaf9]">AI-Generated Patches</h3>
-            <p className="text-xs text-[#a6a09b] leading-relaxed">
-              Generates clean, idiomatic patches conforming to your project&apos;s logger (Pino, Winston, Structlog, Zap). Review in split diff before applying.
-            </p>
-          </div>
+          <Reveal3D delay={0.14}>
+            <Tilt3DCard intensity={8} glowColor="rgba(16, 185, 129, 0.14)" className="h-full p-5 rounded-2xl bg-white border border-orange-200/80 space-y-2.5 hover:border-orange-300 transition-all">
+              <Layer3D z={14} className="space-y-2.5">
+                <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center">
+                  <Code2 className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-[#1c1917]">AI-Generated Patches</h3>
+                <p className="text-xs text-[#57534e] leading-relaxed">
+                  Generates clean, idiomatic patches conforming to your project&apos;s logger (Pino, Winston, Structlog, Zap). Review in split diff before applying.
+                </p>
+              </Layer3D>
+            </Tilt3DCard>
+          </Reveal3D>
 
-          <div className="p-5 rounded-2xl bg-[#12100e] border border-[#292524] space-y-2.5 hover:border-[#44403c] transition-all">
-            <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
-              <Lock className="w-4 h-4" />
-            </div>
-            <h3 className="text-sm font-bold text-[#fafaf9]">Security Best Practices</h3>
-            <p className="text-xs text-[#a6a09b] leading-relaxed">
-              Automatically masks passwords, API tokens, credit cards, and PII. Promotes structured JSON logs with correlated request IDs.
-            </p>
-          </div>
+          <Reveal3D delay={0.21}>
+            <Tilt3DCard intensity={8} glowColor="rgba(245, 158, 11, 0.16)" className="h-full p-5 rounded-2xl bg-white border border-orange-200/80 space-y-2.5 hover:border-orange-300 transition-all">
+              <Layer3D z={14} className="space-y-2.5">
+                <div className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center">
+                  <Lock className="w-4 h-4" />
+                </div>
+                <h3 className="text-sm font-bold text-[#1c1917]">Security Best Practices</h3>
+                <p className="text-xs text-[#57534e] leading-relaxed">
+                  Automatically masks passwords, API tokens, credit cards, and PII. Promotes structured JSON logs with correlated request IDs.
+                </p>
+              </Layer3D>
+            </Tilt3DCard>
+          </Reveal3D>
         </div>
 
         {/* Interactive Master Showcase Card */}
-        <div className="rounded-2xl bg-[#12100e] border border-[#292524] shadow-2xl overflow-hidden">
+        <Reveal3D>
+        <Tilt3DCard intensity={3} glowColor="rgba(245, 158, 11, 0.12)" className="rounded-2xl bg-white border border-orange-200/80 shadow-xl overflow-hidden">
           {/* Header Bar with Tabs */}
-          <div className="px-5 py-4 bg-[#161412] border-b border-[#292524] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-4 bg-[#fff7ed] border-b border-orange-200/70 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-indigo-400" />
-              <span className="text-xs font-mono font-semibold text-[#fafaf9]">
+              <Terminal className="w-4 h-4 text-orange-600" />
+              <span className="text-xs font-mono font-semibold text-[#1c1917]">
                 Live Detection Scenarios
               </span>
             </div>
@@ -224,12 +249,14 @@ export default function LoggingAuditSection() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all flex items-center gap-1.5 ${
                     activeTab === tab.id
-                      ? "bg-indigo-600 text-white font-semibold shadow-md shadow-indigo-600/20"
-                      : "bg-[#1f1c19] text-[#a6a09b] hover:text-[#fafaf9]"
+                      ? "bg-orange-500 text-white font-semibold shadow-md shadow-orange-500/20"
+                      : "bg-white border border-orange-200/80 text-[#57534e] hover:text-[#1c1917]"
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded border ${tab.badgeColor}`}>
+                  <span className={`text-[10px] px-1.5 py-0.2 rounded border ${
+                    activeTab === tab.id ? "bg-white/20 text-white border-white/30" : tab.badgeColor
+                  }`}>
                     {tab.tag}
                   </span>
                 </button>
@@ -240,71 +267,80 @@ export default function LoggingAuditSection() {
           {/* Body: Inspector Details */}
           <div className="p-6 space-y-6">
             {/* Scenario Metadata */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[#292524]">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-orange-100">
               <div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#a6a09b]">
-                  <FileCode className="w-3.5 h-3.5 text-indigo-400" />
-                  <span className="text-[#fafaf9] font-semibold">{currentTab.file}</span>
+                <div className="flex items-center gap-2 text-xs font-mono text-[#57534e]">
+                  <FileCode className="w-3.5 h-3.5 text-orange-600" />
+                  <span className="text-[#1c1917] font-semibold">{currentTab.file}</span>
                   <span>·</span>
-                  <span className="text-indigo-400">{currentTab.func}</span>
+                  <span className="text-orange-600">{currentTab.func}</span>
                 </div>
-                <p className="text-xs text-[#a6a09b] mt-1 max-w-2xl leading-relaxed">
+                <p className="text-xs text-[#57534e] mt-1 max-w-2xl leading-relaxed">
                   {currentTab.description}
                 </p>
               </div>
 
               <div className="flex items-center gap-2 font-mono text-[11px]">
-                <span className="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+                <span className="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
                   <Check className="w-3 h-3" /> Zero secrets leaked
                 </span>
-                <span className="px-2.5 py-1 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                <span className="px-2.5 py-1 rounded-md bg-orange-50 text-orange-700 border border-orange-200">
                   96% Confidence
                 </span>
               </div>
             </div>
 
             {/* Split Comparison Code Viewer */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 font-mono text-xs">
+            <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 12, rotateX: 6 }}
+              animate={{ opacity: 1, y: 0, rotateX: 0 }}
+              exit={{ opacity: 0, y: -10, rotateX: -6 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 lg:grid-cols-2 gap-4 font-mono text-xs preserve-3d"
+            >
               {/* Before */}
-              <div className="rounded-xl bg-[#090807] border border-rose-950/70 overflow-hidden flex flex-col">
-                <div className="px-3.5 py-2 bg-rose-950/30 border-b border-rose-900/30 text-rose-300 font-semibold text-[11px] flex items-center justify-between">
+              <div className="rounded-xl bg-[#1c1917] border border-rose-900/40 overflow-hidden flex flex-col node-3d-slab">
+                <div className="px-3.5 py-2 bg-rose-950/50 border-b border-rose-900/30 text-rose-300 font-semibold text-[11px] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
                     BEFORE: Insufficient Observability
                   </span>
-                  <span className="text-[10px] text-rose-400/80 font-normal">Blind failure path</span>
+                  <span className="text-[10px] text-rose-300/80 font-normal">Blind failure path</span>
                 </div>
-                <pre className="p-4 text-rose-200/90 leading-relaxed overflow-x-auto flex-1 text-[11px]">
+                <pre className="p-4 text-rose-200/95 leading-relaxed overflow-x-auto flex-1 text-[11px]">
                   {currentTab.before}
                 </pre>
               </div>
 
               {/* After */}
-              <div className="rounded-xl bg-[#090807] border border-emerald-950/70 overflow-hidden flex flex-col">
-                <div className="px-3.5 py-2 bg-emerald-950/30 border-b border-emerald-900/30 text-emerald-300 font-semibold text-[11px] flex items-center justify-between">
+              <div className="rounded-xl bg-[#1c1917] border border-emerald-900/40 overflow-hidden flex flex-col node-3d-slab">
+                <div className="px-3.5 py-2 bg-emerald-950/50 border-b border-emerald-900/30 text-emerald-300 font-semibold text-[11px] flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                     AFTER: AI Production Patch
                   </span>
-                  <span className="text-[10px] text-emerald-400/80 font-normal">Context-correlated</span>
+                  <span className="text-[10px] text-emerald-300/80 font-normal">Context-correlated</span>
                 </div>
-                <pre className="p-4 text-emerald-200/90 leading-relaxed overflow-x-auto flex-1 text-[11px]">
+                <pre className="p-4 text-emerald-200/95 leading-relaxed overflow-x-auto flex-1 text-[11px]">
                   {currentTab.after}
                 </pre>
               </div>
-            </div>
+            </motion.div>
+            </AnimatePresence>
 
             {/* Action Bar */}
             <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2 text-xs font-mono text-[#78716c]">
-                <Lock className="w-3.5 h-3.5 text-indigo-400" />
+                <Lock className="w-3.5 h-3.5 text-orange-500" />
                 <span>Non-destructive AST edits · Requires developer sign-off · Compatible with Pino, Winston, Structlog &amp; Zap</span>
               </div>
 
               <div className="flex items-center gap-3">
                 <Link
                   href="/logging-sentinel"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-600/25 transition-all transform active:scale-95"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-lg shadow-orange-500/25 transition-all transform active:scale-95"
                 >
                   <span>Launch Interactive Sentinel Tool</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -312,7 +348,9 @@ export default function LoggingAuditSection() {
               </div>
             </div>
           </div>
-        </div>
+        </Tilt3DCard>
+        </Reveal3D>
+        </PerspectiveStage>
       </div>
     </section>
   );

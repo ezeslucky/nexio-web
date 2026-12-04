@@ -28,6 +28,7 @@ interface DiagramCanvasProps {
   onCommitHistory: (message: string) => void;
   simulationSourceId?: string;
   impactedNodeIds?: string[];
+  is3DView?: boolean;
 }
 
 export default function DiagramCanvas({
@@ -44,6 +45,7 @@ export default function DiagramCanvas({
   onCommitHistory,
   simulationSourceId,
   impactedNodeIds = [],
+  is3DView = true,
 }: DiagramCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -344,7 +346,7 @@ export default function DiagramCanvas({
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
-      className={`relative w-full h-full bg-[#0c0a09] overflow-hidden select-none ${
+      className={`relative w-full h-full bg-gradient-to-br from-white via-[#fff8f1] to-[#ffedd5]/75 overflow-hidden select-none perspective-1600 ${
         toolMode === "pan" || isPanning ? "cursor-grab active:cursor-grabbing" : "cursor-default"
       }`}
     >
@@ -354,15 +356,20 @@ export default function DiagramCanvas({
           backgroundPosition: `${pan.x}px ${pan.y}px`,
           backgroundSize: `${24 * zoom}px ${24 * zoom}px`,
         }}
-        className="absolute inset-0 bg-[radial-gradient(#292524_1px,transparent_1px)] pointer-events-none opacity-65"
+        className="absolute inset-0 bg-[radial-gradient(rgba(234,88,12,0.2)_1.2px,transparent_1.2px)] pointer-events-none opacity-75"
       />
 
-      {/* World Canvas Container (Scaled & Translated) */}
+      {/* World Canvas Container (Scaled, Translated & 3D Depth Stage) */}
       <div
         id="diagram-world"
         style={{
-          transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
+          transform:
+            is3DView && !draggingNodeId && !connectingSource
+              ? `perspective(1600px) rotateX(8deg) translate(${pan.x}px, ${pan.y}px) scale(${zoom})`
+              : `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
           transformOrigin: "0 0",
+          transformStyle: "preserve-3d",
+          transition: draggingNodeId || isPanning ? "none" : "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
         }}
         className="absolute inset-0 pointer-events-none"
       >
@@ -370,7 +377,7 @@ export default function DiagramCanvas({
         <svg className="absolute inset-0 w-[8000px] h-[8000px] overflow-visible pointer-events-none z-10">
           <defs>
             <marker id="arrowhead" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-              <polygon points="0 0, 9 4.5, 0 9" fill="#818cf8" />
+              <polygon points="0 0, 9 4.5, 0 9" fill="#f97316" />
             </marker>
           </defs>
 
@@ -383,15 +390,15 @@ export default function DiagramCanvas({
                 width={g.width}
                 height={g.height}
                 rx={18}
-                fill="rgba(255,255,255,0.015)"
-                stroke="#292524"
+                fill="rgba(255,247,237,0.45)"
+                stroke="#fed7aa"
                 strokeWidth={1.5}
                 strokeDasharray="4,4"
               />
               <text
                 x={g.x + 18}
                 y={g.y + 24}
-                fill="#78716c"
+                fill="#c2410c"
                 fontSize={12}
                 fontWeight={600}
                 className="font-mono uppercase tracking-wider"
@@ -476,7 +483,7 @@ export default function DiagramCanvas({
               width: `${Math.abs(marquee.currentX - marquee.startX)}px`,
               height: `${Math.abs(marquee.currentY - marquee.startY)}px`,
             }}
-            className="absolute border border-indigo-500/80 bg-indigo-500/10 pointer-events-none rounded"
+            className="absolute border border-orange-500/80 bg-orange-500/10 pointer-events-none rounded"
           />
         )}
       </div>
@@ -487,23 +494,23 @@ export default function DiagramCanvas({
       {/* Node Editing Modal */}
       {editingNode && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/45 backdrop-blur-sm"
           onClick={() => setEditingNode(null)}
         >
           <div
-            className="relative w-full max-w-md rounded-2xl bg-[#141210] border border-[#292524] shadow-2xl p-5 space-y-4 text-xs"
+            className="relative w-full max-w-md rounded-2xl bg-white border border-orange-200 shadow-2xl p-5 space-y-4 text-xs"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-3 border-b border-[#292524]">
+            <div className="flex items-center justify-between pb-3 border-b border-orange-100">
               <div className="flex items-center gap-2">
-                <Edit3 className="w-4 h-4 text-indigo-400" />
-                <span className="font-semibold text-sm text-[#fafaf9]">
+                <Edit3 className="w-4 h-4 text-orange-600" />
+                <span className="font-semibold text-sm text-[#1c1917]">
                   Edit Component Properties
                 </span>
               </div>
               <button
                 onClick={() => setEditingNode(null)}
-                className="p-1 rounded text-[#a6a09b] hover:text-[#fafaf9]"
+                className="p-1 rounded text-[#78716c] hover:text-[#1c1917]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -511,31 +518,31 @@ export default function DiagramCanvas({
 
             <div className="space-y-3">
               <div>
-                <label className="text-[#a6a09b] mb-1 block">Title</label>
+                <label className="text-[#57534e] mb-1 block">Title</label>
                 <input
                   type="text"
                   value={editingNode.title}
                   onChange={(e) =>
                     setEditingNode({ ...editingNode, title: e.target.value })
                   }
-                  className="w-full bg-[#0c0a09] border border-[#292524] rounded-xl px-3 py-2 text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#fffaf5] border border-orange-200 rounded-xl px-3 py-2 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
                 />
               </div>
 
               <div>
-                <label className="text-[#a6a09b] mb-1 block">Subtitle / Description</label>
+                <label className="text-[#57534e] mb-1 block">Subtitle / Description</label>
                 <input
                   type="text"
                   value={editingNode.subtitle || ""}
                   onChange={(e) =>
                     setEditingNode({ ...editingNode, subtitle: e.target.value })
                   }
-                  className="w-full bg-[#0c0a09] border border-[#292524] rounded-xl px-3 py-2 text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#fffaf5] border border-orange-200 rounded-xl px-3 py-2 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
                 />
               </div>
 
               <div>
-                <label className="text-[#a6a09b] mb-1 block">Technology / Runtime</label>
+                <label className="text-[#57534e] mb-1 block">Technology / Runtime</label>
                 <input
                   type="text"
                   value={editingNode.technology || ""}
@@ -543,13 +550,13 @@ export default function DiagramCanvas({
                     setEditingNode({ ...editingNode, technology: e.target.value })
                   }
                   placeholder="e.g. PostgreSQL 16, Redis 7, Go, Next.js"
-                  className="w-full bg-[#0c0a09] border border-[#292524] rounded-xl px-3 py-2 text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                  className="w-full bg-[#fffaf5] border border-orange-200 rounded-xl px-3 py-2 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
                 />
               </div>
 
               {/* Color Selector */}
               <div>
-                <label className="text-[#a6a09b] mb-1.5 block">Theme Color</label>
+                <label className="text-[#57534e] mb-1.5 block">Theme Color</label>
                 <div className="flex gap-2">
                   {["indigo", "violet", "emerald", "cyan", "rose", "amber", "blue", "slate"].map(
                     (c) => (
@@ -557,7 +564,7 @@ export default function DiagramCanvas({
                         key={c}
                         onClick={() => setEditingNode({ ...editingNode, color: c })}
                         className={`w-6 h-6 rounded-full border-2 transition-transform ${
-                          editingNode.color === c ? "scale-110 border-white" : "border-transparent"
+                          editingNode.color === c ? "scale-110 border-orange-600 ring-2 ring-orange-200" : "border-transparent"
                         } ${
                           c === "indigo"
                             ? "bg-indigo-600"
@@ -582,7 +589,7 @@ export default function DiagramCanvas({
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-[#292524]">
+            <div className="flex items-center justify-between pt-3 border-t border-orange-100">
               <button
                 onClick={() => {
                   onUpdateDiagram({
@@ -595,7 +602,7 @@ export default function DiagramCanvas({
                   onCommitHistory("Deleted " + editingNode.title);
                   setEditingNode(null);
                 }}
-                className="flex items-center gap-1.5 text-rose-400 hover:text-rose-300 transition-colors"
+                className="flex items-center gap-1.5 text-rose-600 hover:text-rose-700 transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Node</span>
@@ -612,7 +619,7 @@ export default function DiagramCanvas({
                   onCommitHistory("Updated " + editingNode.title);
                   setEditingNode(null);
                 }}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-md shadow-indigo-600/30"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-semibold transition-all shadow-md shadow-orange-500/25"
               >
                 Save Changes
               </button>

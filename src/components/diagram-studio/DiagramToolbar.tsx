@@ -25,6 +25,7 @@ import {
   Zap,
   Lock,
   GitBranch,
+  Box,
 } from "lucide-react";
 import { NodeCategory } from "@/types/diagram";
 
@@ -52,6 +53,8 @@ interface DiagramToolbarProps {
   onAddNode: (category: NodeCategory) => void;
   snapToGrid: boolean;
   onToggleSnap: () => void;
+  is3DView?: boolean;
+  onToggle3DView?: () => void;
 }
 
 export default function DiagramToolbar({
@@ -78,6 +81,8 @@ export default function DiagramToolbar({
   onAddNode,
   snapToGrid,
   onToggleSnap,
+  is3DView = true,
+  onToggle3DView,
 }: DiagramToolbarProps) {
   const [addMenuOpen, setAddMenuOpen] = useState(false);
 
@@ -92,15 +97,15 @@ export default function DiagramToolbar({
   ];
 
   return (
-    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 p-1.5 rounded-2xl bg-[#141210]/95 border border-[#292524] shadow-2xl backdrop-blur-xl">
+    <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/95 border border-orange-200/80 shadow-xl surface-3d backdrop-blur-xl">
       {/* Mode Selectors */}
-      <div className="flex items-center gap-0.5 pr-1.5 border-r border-[#292524]">
+      <div className="flex items-center gap-0.5 pr-1.5 border-r border-orange-200/70">
         <button
           onClick={() => setToolMode("select")}
           className={`p-2 rounded-xl transition-all ${
             toolMode === "select"
-              ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
-              : "text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19]"
+              ? "bg-orange-500 text-white shadow-md shadow-orange-500/25"
+              : "text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50"
           }`}
           title="Select / Move tool (V)"
         >
@@ -110,8 +115,8 @@ export default function DiagramToolbar({
           onClick={() => setToolMode("pan")}
           className={`p-2 rounded-xl transition-all ${
             toolMode === "pan"
-              ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
-              : "text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19]"
+              ? "bg-orange-500 text-white shadow-md shadow-orange-500/25"
+              : "text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50"
           }`}
           title="Pan / Hand tool (H)"
         >
@@ -123,14 +128,14 @@ export default function DiagramToolbar({
       <div className="relative">
         <button
           onClick={() => setAddMenuOpen(!addMenuOpen)}
-          className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-medium transition-all"
+          className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 text-xs font-medium transition-all"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Node</span>
         </button>
 
         {addMenuOpen && (
-          <div className="absolute top-full left-0 mt-2 w-52 p-1.5 bg-[#141210] border border-[#292524] rounded-xl shadow-2xl backdrop-blur-xl grid gap-0.5 z-50">
+          <div className="absolute top-full left-0 mt-2 w-52 p-1.5 bg-white border border-orange-200 rounded-xl shadow-2xl backdrop-blur-xl grid gap-0.5 z-50">
             {nodeTypes.map((item) => {
               const Icon = item.icon;
               return (
@@ -140,7 +145,7 @@ export default function DiagramToolbar({
                     onAddNode(item.category);
                     setAddMenuOpen(false);
                   }}
-                  className="flex items-center gap-2.5 w-full p-2 rounded-lg text-left text-xs text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+                  className="flex items-center gap-2.5 w-full p-2 rounded-lg text-left text-xs text-[#1c1917] hover:bg-orange-50 transition-colors"
                 >
                   <Icon className={`w-4 h-4 ${item.color}`} />
                   <span>{item.label}</span>
@@ -152,10 +157,10 @@ export default function DiagramToolbar({
       </div>
 
       {/* Auto-Layout */}
-      <div className="flex items-center gap-0.5 pl-1 pr-1.5 border-r border-[#292524]">
+      <div className="flex items-center gap-0.5 pl-1 pr-1.5 border-r border-orange-200/70">
         <button
           onClick={() => onAutoLayout("LR")}
-          className="flex items-center gap-1 px-2 py-1.5 text-xs text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] rounded-xl transition-colors"
+          className="flex items-center gap-1 px-2 py-1.5 text-xs text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50 rounded-xl transition-colors"
           title="Auto-Layout Hierarchical (Left to Right)"
         >
           <GitBranch className="w-3.5 h-3.5 rotate-90" />
@@ -165,8 +170,8 @@ export default function DiagramToolbar({
           onClick={onToggleSnap}
           className={`p-2 rounded-xl transition-colors ${
             snapToGrid
-              ? "text-indigo-400 bg-indigo-500/10"
-              : "text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19]"
+              ? "text-orange-600 bg-orange-50"
+              : "text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50"
           }`}
           title={snapToGrid ? "Snap to Grid: ON" : "Snap to Grid: OFF"}
         >
@@ -175,14 +180,14 @@ export default function DiagramToolbar({
       </div>
 
       {/* History (Undo / Redo) */}
-      <div className="flex items-center gap-0.5 pr-1.5 border-r border-[#292524]">
+      <div className="flex items-center gap-0.5 pr-1.5 border-r border-orange-200/70">
         <button
           onClick={onUndo}
           disabled={!canUndo}
           className={`p-2 rounded-xl transition-colors ${
             canUndo
-              ? "text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19]"
-              : "text-[#44403c] cursor-not-allowed"
+              ? "text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50"
+              : "text-orange-200 cursor-not-allowed"
           }`}
           title="Undo (Ctrl+Z)"
         >
@@ -193,8 +198,8 @@ export default function DiagramToolbar({
           disabled={!canRedo}
           className={`p-2 rounded-xl transition-colors ${
             canRedo
-              ? "text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19]"
-              : "text-[#44403c] cursor-not-allowed"
+              ? "text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50"
+              : "text-orange-200 cursor-not-allowed"
           }`}
           title="Redo (Ctrl+Y)"
         >
@@ -203,31 +208,31 @@ export default function DiagramToolbar({
       </div>
 
       {/* Zoom Controls */}
-      <div className="flex items-center gap-1 pr-1.5 border-r border-[#292524]">
+      <div className="flex items-center gap-1 pr-1.5 border-r border-orange-200/70">
         <button
           onClick={onZoomOut}
-          className="p-2 rounded-xl text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+          className="p-2 rounded-xl text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50 transition-colors"
           title="Zoom Out (-)"
         >
           <ZoomOut className="w-4 h-4" />
         </button>
         <button
           onClick={onResetZoom}
-          className="text-[11px] font-mono px-1.5 py-1 text-[#fafaf9] hover:bg-[#1f1c19] rounded-lg min-w-[42px] text-center"
+          className="text-[11px] font-mono px-1.5 py-1 text-[#1c1917] hover:bg-orange-50 rounded-lg min-w-[42px] text-center"
           title="Reset Zoom to 100%"
         >
           {Math.round(zoom * 100)}%
         </button>
         <button
           onClick={onZoomIn}
-          className="p-2 rounded-xl text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+          className="p-2 rounded-xl text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50 transition-colors"
           title="Zoom In (+)"
         >
           <ZoomIn className="w-4 h-4" />
         </button>
         <button
           onClick={onFitView}
-          className="p-2 rounded-xl text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+          className="p-2 rounded-xl text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50 transition-colors"
           title="Fit to Screen"
         >
           <Maximize2 className="w-4 h-4" />
@@ -239,7 +244,7 @@ export default function DiagramToolbar({
         {/* Architecture Map & Blast Radius */}
         <button
           onClick={onOpenArchMap}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/20 text-xs font-medium transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-medium transition-colors"
           title="Open Architecture Map & Blast Radius Simulator"
         >
           <Activity className="w-3.5 h-3.5" />
@@ -251,8 +256,8 @@ export default function DiagramToolbar({
           onClick={onToggleCode}
           className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
             isCodeOpen
-              ? "bg-indigo-600/20 border-indigo-500/50 text-indigo-300"
-              : "bg-[#161412] border-[#292524] text-[#a6a09b] hover:text-[#fafaf9]"
+              ? "bg-orange-500/15 border-orange-400 text-orange-700"
+              : "bg-[#fff7ed] border-orange-200 text-[#57534e] hover:text-[#1c1917]"
           }`}
           title="Toggle Code View (Diagram-as-Code)"
         >
@@ -265,12 +270,12 @@ export default function DiagramToolbar({
           onClick={onToggleAI}
           className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
             isAIOpen
-              ? "bg-violet-600/20 border-violet-500/50 text-violet-300"
-              : "bg-[#161412] border-[#292524] text-[#a6a09b] hover:text-[#fafaf9]"
+              ? "bg-orange-500/15 border-orange-400 text-orange-700"
+              : "bg-[#fff7ed] border-orange-200 text-[#57534e] hover:text-[#1c1917]"
           }`}
           title="Toggle AI Architecture Assistant"
         >
-          <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+          <Sparkles className="w-3.5 h-3.5 text-orange-500" />
           <span className="hidden sm:inline">AI Studio</span>
         </button>
 
@@ -279,18 +284,34 @@ export default function DiagramToolbar({
           onClick={onToggleLayers}
           className={`p-2 rounded-xl border transition-colors ${
             isLayersOpen
-              ? "bg-cyan-600/20 border-cyan-500/50 text-cyan-300"
-              : "bg-[#161412] border-[#292524] text-[#a6a09b] hover:text-[#fafaf9]"
+              ? "bg-orange-500/15 border-orange-400 text-orange-700"
+              : "bg-[#fff7ed] border-orange-200 text-[#57534e] hover:text-[#1c1917]"
           }`}
           title="Toggle Layers Panel"
         >
           <Layers className="w-4 h-4" />
         </button>
 
+        {/* 3D Perspective Mode Toggle */}
+        {onToggle3DView && (
+          <button
+            onClick={onToggle3DView}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-mono font-medium border transition-colors ${
+              is3DView
+                ? "bg-orange-500/15 border-orange-400 text-orange-700 shadow-[0_0_16px_rgba(249,115,22,0.2)]"
+                : "bg-[#fff7ed] border-orange-200 text-[#57534e] hover:text-[#1c1917]"
+            }`}
+            title="Toggle 3D Perspective Stage"
+          >
+            <Box className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">3D</span>
+          </button>
+        )}
+
         {/* Export & Share */}
         <button
           onClick={onOpenExport}
-          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-medium shadow-lg shadow-indigo-600/30 transition-all ml-1"
+          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-medium shadow-md shadow-orange-500/20 transition-all ml-1"
         >
           <Share2 className="w-3.5 h-3.5" />
           <span>Export</span>

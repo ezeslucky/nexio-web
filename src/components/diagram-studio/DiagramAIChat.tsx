@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { DiagramDocument, AIChatMessage } from "@/types/diagram";
 import { handleAIModification } from "@/lib/diagram/ai-engine";
 import {
@@ -94,21 +95,27 @@ Ask me anything or click one of the quick actions below to update this architect
   };
 
   return (
-    <div className="absolute top-20 right-4 bottom-8 w-96 md:w-[420px] z-30 flex flex-col rounded-2xl bg-[#141210]/95 border border-[#292524] shadow-2xl backdrop-blur-2xl overflow-hidden animate-in fade-in slide-in-from-right-4 duration-200">
+    <motion.div
+      initial={{ opacity: 0, x: 24, rotateY: -12 }}
+      animate={{ opacity: 1, x: 0, rotateY: 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformPerspective: 1200, transformStyle: "preserve-3d" }}
+      className="absolute top-20 right-4 bottom-8 w-96 md:w-[420px] z-30 flex flex-col rounded-2xl bg-white/95 border border-orange-200 shadow-2xl surface-3d backdrop-blur-2xl overflow-hidden"
+    >
       {/* Header */}
-      <div className="flex items-center justify-between p-3.5 border-b border-[#292524] bg-[#161412]">
+      <div className="flex items-center justify-between p-3.5 border-b border-orange-100 bg-[#fff7ed]">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-violet-500/10 border border-violet-500/30 text-violet-400">
+          <div className="p-1.5 rounded-lg bg-orange-500/10 border border-orange-200 text-orange-600">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
-            <div className="text-xs font-semibold text-[#fafaf9] flex items-center gap-1.5">
+            <div className="text-xs font-semibold text-[#1c1917] flex items-center gap-1.5">
               <span>AI Diagram Copilot</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-violet-500/20 text-violet-300">
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-orange-500/15 text-orange-700">
                 Active
               </span>
             </div>
-            <div className="text-[11px] text-[#a6a09b]">
+            <div className="text-[11px] text-[#57534e]">
               Conversational Architecture Refinement
             </div>
           </div>
@@ -116,14 +123,14 @@ Ask me anything or click one of the quick actions below to update this architect
 
         <button
           onClick={onClose}
-          className="p-1.5 rounded-lg text-[#a6a09b] hover:text-white hover:bg-[#1f1c19] transition-colors"
+          className="p-1.5 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
       {/* Quick Prompts Chips */}
-      <div className="p-3 border-b border-[#292524] bg-[#0c0a09]/50 overflow-x-auto no-scrollbar">
+      <div className="p-3 border-b border-orange-100 bg-[#fffaf5] overflow-x-auto no-scrollbar">
         <div className="text-[10px] font-mono text-[#78716c] uppercase mb-1.5 tracking-wider">
           Suggested Actions
         </div>
@@ -132,7 +139,7 @@ Ask me anything or click one of the quick actions below to update this architect
             <button
               key={idx}
               onClick={() => handleSend(qp)}
-              className="text-[11px] px-2 py-1 rounded-lg bg-[#181614] hover:bg-violet-950/40 border border-[#292524] hover:border-violet-500/40 text-[#d4d4d8] hover:text-violet-300 transition-all text-left"
+              className="text-[11px] px-2 py-1 rounded-lg bg-white hover:bg-orange-50 border border-orange-200 hover:border-orange-400 text-[#57534e] hover:text-orange-700 transition-all text-left"
             >
               + {qp}
             </button>
@@ -152,8 +159,8 @@ Ask me anything or click one of the quick actions below to update this architect
             <div
               className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center ${
                 msg.role === "user"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-violet-500/20 text-violet-400 border border-violet-500/30"
+                  ? "bg-orange-500 text-white"
+                  : "bg-orange-100 text-orange-600 border border-orange-200"
               }`}
             >
               {msg.role === "user" ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
@@ -162,22 +169,22 @@ Ask me anything or click one of the quick actions below to update this architect
             <div
               className={`max-w-[85%] rounded-xl p-3 leading-relaxed ${
                 msg.role === "user"
-                  ? "bg-indigo-600 text-white"
-                  : "bg-[#181614] border border-[#292524] text-[#fafaf9]"
+                  ? "bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow-sm"
+                  : "bg-[#fff7ed] border border-orange-200/80 text-[#1c1917]"
               }`}
             >
               <div className="whitespace-pre-wrap">{msg.content}</div>
 
               {/* Changes applied checklist */}
               {msg.changesApplied && msg.changesApplied.length > 0 && (
-                <div className="mt-2.5 pt-2 border-t border-[#292524] space-y-1">
-                  <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-1">
+                <div className="mt-2.5 pt-2 border-t border-orange-200/70 space-y-1">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 font-semibold flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Applied to Canvas</span>
                   </div>
                   {msg.changesApplied.map((ch, idx) => (
-                    <div key={idx} className="text-[11px] text-[#a6a09b] flex items-center gap-1.5">
-                      <span className="w-1 h-1 rounded-full bg-emerald-400" />
+                    <div key={idx} className="text-[11px] text-[#57534e] flex items-center gap-1.5">
+                      <span className="w-1 h-1 rounded-full bg-emerald-500" />
                       <span>{ch}</span>
                     </div>
                   ))}
@@ -190,16 +197,16 @@ Ask me anything or click one of the quick actions below to update this architect
                   {msg.architecturalIssues.map((issue) => (
                     <div
                       key={issue.id}
-                      className="p-2.5 rounded-lg bg-black/40 border border-amber-500/30 text-amber-200"
+                      className="p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900"
                     >
-                      <div className="font-semibold text-xs flex items-center gap-1.5 text-amber-300">
-                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                      <div className="font-semibold text-xs flex items-center gap-1.5 text-amber-800">
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
                         <span>{issue.title}</span>
                       </div>
-                      <div className="text-[11px] text-[#a6a09b] mt-1 leading-normal">
+                      <div className="text-[11px] text-[#57534e] mt-1 leading-normal">
                         {issue.description}
                       </div>
-                      <div className="mt-1.5 text-[10px] font-mono text-emerald-400">
+                      <div className="mt-1.5 text-[10px] font-mono text-emerald-700">
                         Fix: {issue.recommendation}
                       </div>
                     </div>
@@ -207,7 +214,7 @@ Ask me anything or click one of the quick actions below to update this architect
                 </div>
               )}
 
-              <div className="text-[9px] text-[#78716c] text-right mt-1.5 font-mono">
+              <div className={`text-[9px] text-right mt-1.5 font-mono ${msg.role === "user" ? "text-white/80" : "text-[#78716c]"}`}>
                 {msg.timestamp}
               </div>
             </div>
@@ -215,15 +222,15 @@ Ask me anything or click one of the quick actions below to update this architect
         ))}
 
         {isLoading && (
-          <div className="flex items-center gap-2 p-3 bg-[#181614] rounded-xl border border-[#292524] text-[#a6a09b] text-xs">
-            <Sparkles className="w-3.5 h-3.5 text-violet-400 animate-spin" />
+          <div className="flex items-center gap-2 p-3 bg-[#fff7ed] rounded-xl border border-orange-200 text-[#57534e] text-xs">
+            <Sparkles className="w-3.5 h-3.5 text-orange-500 animate-spin" />
             <span>AI Copilot is modifying diagram topology...</span>
           </div>
         )}
       </div>
 
       {/* Input Box */}
-      <div className="p-3 border-t border-[#292524] bg-[#161412]">
+      <div className="p-3 border-t border-orange-100 bg-[#fff7ed]">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -236,18 +243,18 @@ Ask me anything or click one of the quick actions below to update this architect
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="E.g., Add Redis cache or load balancer..."
-            className="flex-1 bg-[#0c0a09] border border-[#292524] focus:border-violet-500/50 rounded-xl px-3 py-2 text-xs text-[#fafaf9] placeholder-[#78716c] focus:outline-none"
+            className="flex-1 bg-white border border-orange-200 focus:border-orange-400 rounded-xl px-3 py-2 text-xs text-[#1c1917] placeholder-[#a8a29e] focus:outline-none"
           />
           <button
             type="submit"
             disabled={!input.trim() || isLoading}
-            className="p-2 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-40 text-white transition-all shadow-md shadow-violet-600/30"
+            className="p-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 disabled:opacity-40 text-white transition-all shadow-md shadow-orange-500/20"
           >
             <Send className="w-3.5 h-3.5" />
           </button>
         </form>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

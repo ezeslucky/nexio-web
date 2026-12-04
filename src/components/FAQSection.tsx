@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { PerspectiveStage, Tilt3DCard, Reveal3D } from "./Motion3D";
 
 export default function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -34,61 +35,66 @@ export default function FAQSection() {
   ];
 
   return (
-    <section className="py-20 md:py-28 bg-[#0c0a09] relative border-t border-[#292524] overflow-hidden">
+    <section className="py-20 md:py-28 bg-gradient-to-b from-[#fff7ed] via-white to-[#ffedd5]/55 relative border-t border-orange-200/70 overflow-hidden">
       <div className="strand-container">
         {/* Section Header */}
         <div className="max-w-3xl mb-12 md:mb-16">
-          <div className="text-xs font-mono tracking-widest text-indigo-400 uppercase font-semibold mb-3 flex items-center gap-2">
-            <span className="w-3 h-px bg-indigo-500" />
+          <div className="text-xs font-mono tracking-widest text-orange-600 uppercase font-semibold mb-3 flex items-center gap-2">
+            <span className="w-3 h-px bg-orange-500" />
             FREQUENTLY ASKED QUESTIONS
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9] mb-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1c1917] mb-4">
             Everything you need to know.
           </h2>
-          <p className="text-base sm:text-lg text-[#a6a09b] leading-relaxed">
+          <p className="text-base sm:text-lg text-[#57534e] leading-relaxed">
             Have questions about data ownership, offline performance, or workflow limits? Find answers below.
           </p>
         </div>
 
         {/* Accordion List */}
-        <div className="max-w-3xl space-y-3">
+        <PerspectiveStage perspective={1200}>
+        <div className="max-w-3xl space-y-3 preserve-3d">
           {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div
-                key={index}
-                className="rounded-xl bg-[#141210] border border-[#292524] overflow-hidden transition-colors"
-              >
-                <button
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
-                  aria-expanded={isOpen}
+              <Reveal3D key={index} delay={index * 0.04}>
+                <Tilt3DCard
+                  intensity={3.5}
+                  glowColor="rgba(251, 146, 60, 0.14)"
+                  className="rounded-xl bg-white border border-orange-200/80 overflow-hidden transition-colors"
                 >
-                  <span className="text-sm sm:text-base font-semibold text-[#fafaf9]">
-                    {faq.q}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-[#a6a09b] flex-shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-indigo-400" : ""
-                    }`}
-                  />
-                </button>
+                  <button
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="w-full p-5 text-left flex items-center justify-between gap-4 focus:outline-none"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-sm sm:text-base font-semibold text-[#1c1917]">
+                      {faq.q}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#78716c] flex-shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180 text-orange-600" : ""
+                      }`}
+                    />
+                  </button>
 
-                <div
-                  className={`grid transition-all duration-200 ease-in-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#a6a09b] leading-relaxed border-t border-[#292524]/60">
-                      {faq.a}
+                  <div
+                    className={`grid transition-all duration-200 ease-in-out ${
+                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-5 pb-5 pt-1 text-xs sm:text-sm text-[#57534e] leading-relaxed border-t border-orange-100">
+                        {faq.a}
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
+                </Tilt3DCard>
+              </Reveal3D>
             );
           })}
         </div>
+        </PerspectiveStage>
       </div>
     </section>
   );

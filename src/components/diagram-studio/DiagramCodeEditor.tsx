@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { DiagramDocument } from "@/types/diagram";
 import { exportToJson, exportToMermaid } from "@/lib/diagram/exporter";
 import { convertMarkdownToDiagram } from "@/lib/diagram/converters";
@@ -106,26 +107,32 @@ export default function DiagramCodeEditor({
   };
 
   return (
-    <div className="absolute top-20 right-4 bottom-8 w-96 md:w-[480px] z-30 flex flex-col rounded-2xl bg-[#141210]/95 border border-[#292524] shadow-2xl backdrop-blur-2xl overflow-hidden animate-in fade-in slide-in-from-right-4 duration-200">
+    <motion.div
+      initial={{ opacity: 0, x: 24, rotateY: -12 }}
+      animate={{ opacity: 1, x: 0, rotateY: 0 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformPerspective: 1200, transformStyle: "preserve-3d" }}
+      className="absolute top-20 right-4 bottom-8 w-96 md:w-[480px] z-30 flex flex-col rounded-2xl bg-white/95 border border-orange-200 shadow-2xl surface-3d backdrop-blur-2xl overflow-hidden"
+    >
       {/* Editor Header */}
-      <div className="flex items-center justify-between p-3.5 border-b border-[#292524] bg-[#161412]">
+      <div className="flex items-center justify-between p-3.5 border-b border-orange-100 bg-[#fff7ed]">
         <div className="flex items-center gap-2">
-          <Code2 className="w-4 h-4 text-indigo-400" />
-          <span className="text-xs font-semibold text-[#fafaf9]">Diagram as Code</span>
-          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+          <Code2 className="w-4 h-4 text-orange-600" />
+          <span className="text-xs font-semibold text-[#1c1917]">Diagram as Code</span>
+          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">
             2-Way Sync
           </span>
         </div>
 
         <div className="flex items-center gap-1.5">
           {/* Format Selector */}
-          <div className="flex items-center bg-[#0c0a09] border border-[#292524] rounded-lg p-0.5 text-[11px] font-mono">
+          <div className="flex items-center bg-white border border-orange-200 rounded-lg p-0.5 text-[11px] font-mono">
             <button
               onClick={() => setFormat("json")}
               className={`px-2 py-0.5 rounded ${
                 format === "json"
-                  ? "bg-indigo-600 text-white font-semibold"
-                  : "text-[#a6a09b] hover:text-[#fafaf9]"
+                  ? "bg-orange-500 text-white font-semibold"
+                  : "text-[#57534e] hover:text-[#1c1917]"
               }`}
             >
               JSON
@@ -134,8 +141,8 @@ export default function DiagramCodeEditor({
               onClick={() => setFormat("mermaid")}
               className={`px-2 py-0.5 rounded ${
                 format === "mermaid"
-                  ? "bg-indigo-600 text-white font-semibold"
-                  : "text-[#a6a09b] hover:text-[#fafaf9]"
+                  ? "bg-orange-500 text-white font-semibold"
+                  : "text-[#57534e] hover:text-[#1c1917]"
               }`}
             >
               Mermaid
@@ -144,15 +151,15 @@ export default function DiagramCodeEditor({
 
           <button
             onClick={handleCopy}
-            className="p-1.5 rounded-lg text-[#a6a09b] hover:text-white hover:bg-[#1f1c19] transition-colors"
+            className="p-1.5 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
             title="Copy Code"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
           </button>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#a6a09b] hover:text-white hover:bg-[#1f1c19] transition-colors"
+            className="p-1.5 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -161,39 +168,39 @@ export default function DiagramCodeEditor({
 
       {/* Error alert if syntax error */}
       {error && (
-        <div className="px-3.5 py-2 bg-rose-500/10 border-b border-rose-500/20 text-rose-300 text-xs flex items-center gap-2">
-          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-400" />
+        <div className="px-3.5 py-2 bg-rose-50 border-b border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0 text-rose-600" />
           <span className="line-clamp-1 font-mono text-[11px]">{error}</span>
         </div>
       )}
 
       {/* Editor Body */}
-      <div className="flex-1 relative bg-[#0c0a09]">
+      <div className="flex-1 relative bg-[#1c1917]">
         <textarea
           value={code}
           onChange={(e) => handleCodeChange(e.target.value)}
           spellCheck={false}
-          className="w-full h-full p-4 bg-transparent text-[#fafaf9] font-mono text-xs leading-relaxed resize-none focus:outline-none focus:ring-0 selection:bg-indigo-600/40"
+          className="w-full h-full p-4 bg-transparent text-amber-100 font-mono text-xs leading-relaxed resize-none focus:outline-none focus:ring-0 selection:bg-orange-500/40"
           placeholder={format === "json" ? "Paste Diagram JSON..." : "Paste Mermaid DSL..."}
         />
       </div>
 
       {/* Editor Footer */}
-      <div className="flex items-center justify-between p-2.5 border-t border-[#292524] bg-[#161412] text-[11px] text-[#a6a09b] font-mono">
+      <div className="flex items-center justify-between p-2.5 border-t border-orange-100 bg-[#fff7ed] text-[11px] text-[#57534e] font-mono">
         <div className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
           <span>Live Sync Active</span>
         </div>
         {format === "json" && (
           <button
             onClick={handleFormat}
-            className="px-2 py-1 rounded bg-[#201d1a] hover:bg-[#2b2723] text-xs text-[#fafaf9] transition-colors"
+            className="px-2 py-1 rounded bg-white hover:bg-orange-50 border border-orange-200 text-xs text-[#1c1917] transition-colors"
           >
             Format JSON
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }
 

@@ -5,6 +5,15 @@ import { DiagramDocument, DiagramTemplate, DiagramType } from "@/types/diagram";
 import { DIAGRAM_TEMPLATES } from "@/lib/diagram/templates";
 import { generateDiagramFromPrompt } from "@/lib/diagram/ai-engine";
 import {
+  PerspectiveStage,
+  Tilt3DCard,
+  Tilt3DButton,
+  Layer3D,
+  Reveal3D,
+  Float3D,
+  DepthGridBackdrop,
+} from "@/components/Motion3D";
+import {
   Sparkles,
   Plus,
   GitBranch,
@@ -123,19 +132,23 @@ export default function DiagramDashboard({
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8 bg-[#0b0d14]">
+    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8 bg-gradient-to-b from-white/70 via-[#fff8f1]/80 to-[#ffedd5]/50 rounded-3xl my-2 overflow-hidden">
+      <DepthGridBackdrop accentColor="rgba(251, 146, 60, 0.2)" className="opacity-65" />
+
       {/* Workspace Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+      <Reveal3D className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-orange-200/70">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-[#11141c] border border-white/[0.08] text-[#eef0f5]">
-              <Layers className="w-4 h-4" />
-            </div>
+            <Float3D amplitude={2} duration={5}>
+              <div className="p-2 rounded-lg bg-white border border-orange-200 text-orange-600 node-3d-slab">
+                <Layers className="w-4 h-4" />
+              </div>
+            </Float3D>
             <div>
-              <h1 className="text-xl md:text-2xl font-normal text-[#eef0f5] tracking-tight">
+              <h1 className="text-xl md:text-2xl font-normal text-[#1c1917] tracking-tight">
                 AI Diagram Studio
               </h1>
-              <p className="text-xs text-[#7a8296] font-mono">
+              <p className="text-xs text-[#57534e] font-mono">
                 Technical diagramming, visual architecture, diagram-as-code &amp; AI synthesis
               </p>
             </div>
@@ -145,34 +158,41 @@ export default function DiagramDashboard({
         {/* Global Search & Action Buttons */}
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#7a8296] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#78716c] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search diagrams & templates..."
-              className="pl-9 pr-4 py-2 bg-[#11141c] border border-white/[0.08] rounded-lg text-xs text-[#eef0f5] placeholder-[#7a8296] focus:outline-none focus:border-white/20 w-64 font-mono"
+              className="pl-9 pr-4 py-2 bg-white border border-orange-200 rounded-lg text-xs text-[#1c1917] placeholder-[#a8a29e] focus:outline-none focus:border-orange-400 w-64 font-mono shadow-sm"
             />
           </div>
 
           <button
             onClick={() => onCreateBlank("system-architecture")}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#eef0f5] text-[#0b0d14] hover:bg-white text-xs font-mono font-medium transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:from-orange-600 hover:to-amber-600 text-xs font-mono font-medium transition-all hover:-translate-y-0.5 shadow-md shadow-orange-500/20"
           >
             <Plus className="w-4 h-4" />
             <span>New Diagram</span>
           </button>
         </div>
-      </div>
+      </Reveal3D>
 
       {/* AI Generator Box */}
-      <div className="relative rounded-xl bg-[#11141c] border border-white/[0.08] p-6 shadow-sm overflow-hidden">
-        <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1a1e28] border border-white/[0.08] text-[11px] font-mono text-[#a3a9b8]">
+      <PerspectiveStage perspective={1400}>
+      <Reveal3D>
+      <Tilt3DCard
+        intensity={3}
+        enableTilt={false}
+        glowColor="rgba(249, 115, 22, 0.14)"
+        className="relative z-10 rounded-xl bg-white/95 border border-orange-200/80 p-6 overflow-hidden"
+      >
+        <Layer3D z={12} className="relative z-10 max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#fff7ed] border border-orange-200 text-[11px] font-mono text-orange-700">
             <span>Natural language synthesis</span>
           </div>
 
-          <h2 className="text-base md:text-lg font-medium text-[#eef0f5]">
+          <h2 className="text-base md:text-lg font-medium text-[#1c1917]">
             Describe any technical system in plain English
           </h2>
 
@@ -182,16 +202,16 @@ export default function DiagramDashboard({
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
               placeholder="E.g., Create a microservices architecture with API Gateway, auth service, PostgreSQL, Redis cache, and Kafka queue"
-              className="flex-1 bg-[#07080d] border border-white/[0.08] focus:border-white/20 rounded-lg px-4 py-2.5 text-xs text-[#eef0f5] placeholder-[#7a8296] focus:outline-none font-mono"
+              className="flex-1 bg-[#fffaf5] border border-orange-200 focus:border-orange-400 rounded-lg px-4 py-2.5 text-xs text-[#1c1917] placeholder-[#a8a29e] focus:outline-none font-mono"
             />
             <button
               type="submit"
               disabled={!aiPrompt.trim() || isGenerating}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#eef0f5] hover:bg-white disabled:opacity-40 text-[#0b0d14] text-xs font-mono font-medium transition-colors whitespace-nowrap"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 disabled:opacity-40 text-white text-xs font-mono font-medium transition-colors whitespace-nowrap shadow-sm"
             >
               {isGenerating ? (
                 <>
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#0b0d14]" />
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />
                   <span>Synthesizing...</span>
                 </>
               ) : (
@@ -204,7 +224,7 @@ export default function DiagramDashboard({
           </form>
 
           {/* Quick preset pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#7a8296] font-mono">
+          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[#78716c] font-mono">
             <span>Try:</span>
             <button
               onClick={() =>
@@ -212,7 +232,7 @@ export default function DiagramDashboard({
                   "High-throughput microservices architecture with API Gateway, auth service, user service, PostgreSQL, Redis cache, and message queue"
                 )
               }
-              className="hover:text-[#eef0f5] underline"
+              className="hover:text-orange-600 underline"
             >
               Microservices Stack
             </button>
@@ -223,7 +243,7 @@ export default function DiagramDashboard({
                   "Enterprise AI RAG pipeline with document parser, vector database, semantic caching, and LLM reasoning engine"
                 )
               }
-              className="hover:text-[#eef0f5] underline"
+              className="hover:text-orange-600 underline"
             >
               AI RAG Pipeline
             </button>
@@ -234,79 +254,96 @@ export default function DiagramDashboard({
                   "AWS Multi-AZ Cloud Architecture with Route 53, ALB, Auto-scaling ECS containers, and Aurora PostgreSQL"
                 )
               }
-              className="hover:text-[#eef0f5] underline"
+              className="hover:text-orange-600 underline"
             >
               AWS Multi-AZ Cloud
             </button>
           </div>
-        </div>
-      </div>
+        </Layer3D>
+      </Tilt3DCard>
+      </Reveal3D>
 
       {/* Quick Launch & Import Action Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <button
+      <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-3 preserve-3d">
+        <Tilt3DButton
+          intensity={9}
+          glowColor="rgba(249, 115, 22, 0.16)"
           onClick={() => onOpenImport("git")}
-          className="p-4 rounded-xl bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] hover:border-white/20 text-left transition-colors group"
+          className="p-4 rounded-xl bg-white hover:bg-[#fff7ed] border border-orange-200/80 hover:border-orange-300 text-left transition-colors group"
         >
-          <div className="p-2 rounded-lg bg-[#1a1e28] border border-white/[0.08] text-[#eef0f5] w-fit mb-3">
-            <GitBranch className="w-4 h-4" />
-          </div>
-          <div className="text-xs font-medium text-[#eef0f5]">Connect Git Repo</div>
-          <p className="text-[11px] text-[#7a8296] mt-0.5">
-            Auto-map codebase modules &amp; endpoints
-          </p>
-        </button>
+          <Layer3D z={18}>
+            <div className="p-2 rounded-lg bg-[#fff7ed] border border-orange-200 text-orange-600 w-fit mb-3 node-3d-slab">
+              <GitBranch className="w-4 h-4" />
+            </div>
+            <div className="text-xs font-medium text-[#1c1917]">Connect Git Repo</div>
+            <p className="text-[11px] text-[#57534e] mt-0.5">
+              Auto-map codebase modules &amp; endpoints
+            </p>
+          </Layer3D>
+        </Tilt3DButton>
 
-        <button
+        <Tilt3DButton
+          intensity={9}
+          glowColor="rgba(16, 185, 129, 0.14)"
           onClick={() => onOpenImport("sql")}
-          className="p-4 rounded-xl bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] hover:border-white/20 text-left transition-colors group"
+          className="p-4 rounded-xl bg-white hover:bg-[#fff7ed] border border-orange-200/80 hover:border-orange-300 text-left transition-colors group"
         >
-          <div className="p-2 rounded-lg bg-[#1a1e28] border border-white/[0.08] text-[#eef0f5] w-fit mb-3">
-            <Database className="w-4 h-4" />
-          </div>
-          <div className="text-xs font-medium text-[#eef0f5]">SQL Schema to ERD</div>
-          <p className="text-[11px] text-[#7a8296] mt-0.5">
-            Parse CREATE TABLE DDL into diagrams
-          </p>
-        </button>
+          <Layer3D z={18}>
+            <div className="p-2 rounded-lg bg-[#fff7ed] border border-orange-200 text-emerald-600 w-fit mb-3 node-3d-slab">
+              <Database className="w-4 h-4" />
+            </div>
+            <div className="text-xs font-medium text-[#1c1917]">SQL Schema to ERD</div>
+            <p className="text-[11px] text-[#57534e] mt-0.5">
+              Parse CREATE TABLE DDL into diagrams
+            </p>
+          </Layer3D>
+        </Tilt3DButton>
 
-        <button
+        <Tilt3DButton
+          intensity={9}
+          glowColor="rgba(245, 158, 11, 0.16)"
           onClick={() => onOpenImport("image")}
-          className="p-4 rounded-xl bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] hover:border-white/20 text-left transition-colors group"
+          className="p-4 rounded-xl bg-white hover:bg-[#fff7ed] border border-orange-200/80 hover:border-orange-300 text-left transition-colors group"
         >
-          <div className="p-2 rounded-lg bg-[#1a1e28] border border-white/[0.08] text-[#eef0f5] w-fit mb-3">
-            <ImageIcon className="w-4 h-4" />
-          </div>
-          <div className="text-xs font-medium text-[#eef0f5]">Import Image / Sketch</div>
-          <p className="text-[11px] text-[#7a8296] mt-0.5">
-            Vectorize screenshot using AI vision
-          </p>
-        </button>
+          <Layer3D z={18}>
+            <div className="p-2 rounded-lg bg-[#fff7ed] border border-orange-200 text-amber-600 w-fit mb-3 node-3d-slab">
+              <ImageIcon className="w-4 h-4" />
+            </div>
+            <div className="text-xs font-medium text-[#1c1917]">Import Image / Sketch</div>
+            <p className="text-[11px] text-[#57534e] mt-0.5">
+              Vectorize screenshot using AI vision
+            </p>
+          </Layer3D>
+        </Tilt3DButton>
 
-        <button
+        <Tilt3DButton
+          intensity={9}
+          glowColor="rgba(249, 115, 22, 0.16)"
           onClick={() => onOpenImport("terraform")}
-          className="p-4 rounded-xl bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] hover:border-white/20 text-left transition-colors group"
+          className="p-4 rounded-xl bg-white hover:bg-[#fff7ed] border border-orange-200/80 hover:border-orange-300 text-left transition-colors group"
         >
-          <div className="p-2 rounded-lg bg-[#1a1e28] border border-white/[0.08] text-[#eef0f5] w-fit mb-3">
-            <FileCode className="w-4 h-4" />
-          </div>
-          <div className="text-xs font-medium text-[#eef0f5]">Terraform / YAML</div>
-          <p className="text-[11px] text-[#7a8296] mt-0.5">
-            Import HCL, K8s manifests &amp; Docker
-          </p>
-        </button>
+          <Layer3D z={18}>
+            <div className="p-2 rounded-lg bg-[#fff7ed] border border-orange-200 text-orange-600 w-fit mb-3 node-3d-slab">
+              <FileCode className="w-4 h-4" />
+            </div>
+            <div className="text-xs font-medium text-[#1c1917]">Terraform / YAML</div>
+            <p className="text-[11px] text-[#57534e] mt-0.5">
+              Import HCL, K8s manifests &amp; Docker
+            </p>
+          </Layer3D>
+        </Tilt3DButton>
       </div>
 
       {/* Filter Tabs for Diagram Types */}
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-[#292524] text-xs">
+      <div className="relative z-10 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-orange-200/70 text-xs">
         {diagramTypes.map((t) => (
           <button
             key={t.type}
             onClick={() => setSelectedFilter(t.type)}
             className={`px-3 py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors ${
               selectedFilter === t.type
-                ? "bg-indigo-600 text-white font-semibold"
-                : "text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#141210]"
+                ? "bg-orange-500 text-white font-semibold shadow-sm"
+                : "text-[#57534e] hover:text-[#1c1917] hover:bg-white/80"
             }`}
           >
             {t.label}
@@ -315,11 +352,11 @@ export default function DiagramDashboard({
       </div>
 
       {/* Recent Diagrams Section */}
-      <div className="space-y-4">
+      <div className="relative z-10 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-indigo-400" />
-            <h2 className="text-sm font-semibold text-[#fafaf9]">Recent Diagrams</h2>
+            <Clock className="w-4 h-4 text-orange-600" />
+            <h2 className="text-sm font-semibold text-[#1c1917]">Recent Diagrams</h2>
             <span className="text-xs font-mono text-[#78716c]">
               ({filteredRecent.length})
             </span>
@@ -327,82 +364,89 @@ export default function DiagramDashboard({
         </div>
 
         {filteredRecent.length === 0 ? (
-          <div className="p-8 text-center rounded-2xl bg-[#141210]/50 border border-[#292524] text-xs text-[#78716c]">
+          <div className="p-8 text-center rounded-2xl bg-white/80 border border-orange-200/80 text-xs text-[#78716c]">
             No diagrams found matching your criteria. Create a new diagram above!
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredRecent.map((doc) => (
-              <div
-                key={doc.id}
-                onClick={() => onOpenDiagram(doc)}
-                className="group relative p-4 rounded-xl bg-[#141210] hover:bg-[#181614] border border-[#292524] hover:border-indigo-500/50 transition-all cursor-pointer shadow-lg space-y-3"
-              >
-                {/* Header row */}
-                <div className="flex items-start justify-between gap-2">
-                  <div className="space-y-1 pr-2">
-                    <div className="font-semibold text-xs text-[#fafaf9] group-hover:text-indigo-300 transition-colors line-clamp-1">
-                      {doc.title}
-                    </div>
-                    <div className="text-[11px] text-[#a6a09b] line-clamp-1">
-                      {doc.description || "System architecture diagram"}
-                    </div>
-                  </div>
-
-                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#1f1c19] text-indigo-300 border border-[#292524] shrink-0">
-                    {doc.diagramType}
-                  </span>
-                </div>
-
-                {/* Mini Canvas Wireframe Graphic Preview */}
-                <div className="w-full h-24 rounded-lg bg-[#0c0a09] border border-[#292524] p-2 relative overflow-hidden flex items-center justify-center">
-                  <div className="flex items-center gap-3 opacity-75 group-hover:opacity-100 transition-opacity">
-                    {doc.nodes.slice(0, 3).map((n) => (
-                      <div
-                        key={n.id}
-                        className="px-2 py-1.5 rounded bg-[#181614] border border-[#292524] text-[9px] text-center font-mono text-[#d4d4d8] min-w-[65px]"
-                      >
-                        <div className="font-bold truncate">{n.title}</div>
-                        <div className="text-[8px] text-[#78716c] truncate">
-                          {n.category}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 preserve-3d">
+            {filteredRecent.map((doc, idx) => (
+              <Reveal3D key={doc.id} delay={idx * 0.05}>
+                <Tilt3DCard
+                  intensity={7}
+                  float
+                  floatDelay={idx * 0.25}
+                  glowColor="rgba(249, 115, 22, 0.18)"
+                  onClick={() => onOpenDiagram(doc)}
+                  className="group relative p-4 rounded-xl bg-white hover:bg-[#fffaf5] border border-orange-200/80 hover:border-orange-400 transition-all cursor-pointer space-y-3"
+                >
+                  <Layer3D z={14} className="space-y-3">
+                    {/* Header row */}
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="space-y-1 pr-2">
+                        <div className="font-semibold text-xs text-[#1c1917] group-hover:text-orange-700 transition-colors line-clamp-1">
+                          {doc.title}
+                        </div>
+                        <div className="text-[11px] text-[#57534e] line-clamp-1">
+                          {doc.description || "System architecture diagram"}
                         </div>
                       </div>
-                    ))}
-                  </div>
-                </div>
 
-                {/* Footer meta & actions */}
-                <div className="flex items-center justify-between text-[10px] text-[#78716c] font-mono pt-1">
-                  <span>{doc.nodes.length} Components</span>
-                  <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      onClick={() => onDuplicateDiagram(doc.id)}
-                      className="p-1 rounded hover:text-white hover:bg-[#201d1a] transition-colors"
-                      title="Duplicate diagram"
-                    >
-                      <Copy className="w-3 h-3" />
-                    </button>
-                    <button
-                      onClick={() => onDeleteDiagram(doc.id)}
-                      className="p-1 rounded hover:text-rose-400 hover:bg-[#201d1a] transition-colors"
-                      title="Delete diagram"
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-              </div>
+                      <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200 shrink-0">
+                        {doc.diagramType}
+                      </span>
+                    </div>
+
+                    {/* Mini Canvas Wireframe Graphic Preview */}
+                    <div className="w-full h-24 rounded-lg bg-[#fff7ed] border border-orange-200/70 p-2 relative overflow-hidden flex items-center justify-center">
+                      <div className="flex items-center gap-3 opacity-85 group-hover:opacity-100 transition-opacity">
+                        {doc.nodes.slice(0, 3).map((n) => (
+                          <div
+                            key={n.id}
+                            className="px-2 py-1.5 rounded bg-white border border-orange-200 text-[9px] text-center font-mono text-[#1c1917] min-w-[65px] node-3d-slab"
+                          >
+                            <div className="font-bold truncate">{n.title}</div>
+                            <div className="text-[8px] text-[#78716c] truncate">
+                              {n.category}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Footer meta & actions */}
+                    <div className="flex items-center justify-between text-[10px] text-[#78716c] font-mono pt-1">
+                      <span>{doc.nodes.length} Components</span>
+                      <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          onClick={() => onDuplicateDiagram(doc.id)}
+                          className="p-1 rounded hover:text-orange-600 hover:bg-orange-50 transition-colors"
+                          title="Duplicate diagram"
+                        >
+                          <Copy className="w-3 h-3" />
+                        </button>
+                        <button
+                          onClick={() => onDeleteDiagram(doc.id)}
+                          className="p-1 rounded hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                          title="Delete diagram"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </Layer3D>
+                </Tilt3DCard>
+              </Reveal3D>
             ))}
           </div>
         )}
       </div>
 
       {/* Templates Gallery Section */}
-      <div className="space-y-4 pt-6 border-t border-[#292524]">
+      <div className="relative z-10 space-y-4 pt-6 border-t border-orange-200/70">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-violet-400" />
-            <h2 className="text-sm font-semibold text-[#fafaf9]">
+            <BookOpen className="w-4 h-4 text-orange-600" />
+            <h2 className="text-sm font-semibold text-[#1c1917]">
               Production Architecture Templates
             </h2>
             <span className="text-xs font-mono text-[#78716c]">
@@ -411,42 +455,48 @@ export default function DiagramDashboard({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filteredTemplates.map((tpl) => (
-            <div
-              key={tpl.id}
-              className="p-4 rounded-xl bg-[#141210] border border-[#292524] hover:border-violet-500/40 transition-all space-y-3 flex flex-col justify-between"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${tpl.badgeColor}`}>
-                    {tpl.complexity}
-                  </span>
-                  <span className="text-[10px] font-mono text-[#78716c]">
-                    {tpl.nodeCount} nodes
-                  </span>
-                </div>
-
-                <div className="font-semibold text-xs text-[#fafaf9] leading-snug">
-                  {tpl.title}
-                </div>
-
-                <p className="text-[11px] text-[#a6a09b] line-clamp-2">
-                  {tpl.description}
-                </p>
-              </div>
-
-              <button
-                onClick={() => handleUseTemplate(tpl)}
-                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#181614] hover:bg-violet-600/20 border border-[#292524] hover:border-violet-500/50 text-xs font-medium text-[#fafaf9] hover:text-violet-300 transition-colors"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 preserve-3d">
+          {filteredTemplates.map((tpl, idx) => (
+            <Reveal3D key={tpl.id} delay={idx * 0.04} className="h-full">
+              <Tilt3DCard
+                intensity={7.5}
+                glowColor="rgba(251, 146, 60, 0.18)"
+                className="h-full p-4 rounded-xl bg-white border border-orange-200/80 hover:border-orange-400 transition-all space-y-3 flex flex-col justify-between"
               >
-                <span>Use Template</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
-            </div>
+                <Layer3D z={14} className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full border bg-orange-50 text-orange-700 border-orange-200">
+                      {tpl.complexity}
+                    </span>
+                    <span className="text-[10px] font-mono text-[#78716c]">
+                      {tpl.nodeCount} nodes
+                    </span>
+                  </div>
+
+                  <div className="font-semibold text-xs text-[#1c1917] leading-snug">
+                    {tpl.title}
+                  </div>
+
+                  <p className="text-[11px] text-[#57534e] line-clamp-2">
+                    {tpl.description}
+                  </p>
+                </Layer3D>
+
+                <Layer3D z={18}>
+                  <button
+                    onClick={() => handleUseTemplate(tpl)}
+                    className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg bg-[#fff7ed] hover:bg-orange-500 border border-orange-200 hover:border-orange-500 text-xs font-medium text-[#1c1917] hover:text-white transition-colors"
+                  >
+                    <span>Use Template</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </button>
+                </Layer3D>
+              </Tilt3DCard>
+            </Reveal3D>
           ))}
         </div>
       </div>
+      </PerspectiveStage>
     </div>
   );
 }

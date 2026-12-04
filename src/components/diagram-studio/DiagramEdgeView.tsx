@@ -62,7 +62,7 @@ export default function DiagramEdgeView({
 
   const midX = (start.x + end.x) / 2;
   const midY = (start.y + end.y) / 2;
-  const strokeColor = edge.color || (isSelected ? "#ffffff" : "#818cf8");
+  const strokeColor = edge.color || (isSelected ? "#ea580c" : "#f97316");
 
   return (
     <g
@@ -88,12 +88,17 @@ export default function DiagramEdgeView({
         fill="none"
         stroke={strokeColor}
         strokeWidth={isSelected ? 2.5 : 1.75}
-        strokeDasharray={edge.style === "dashed" ? "5,5" : edge.style === "dotted" ? "2,4" : undefined}
+        strokeDasharray={edge.style === "dashed" ? "5,5" : edge.style === "dotted" ? "2,4" : "8,4"}
         markerEnd={edge.markerEnd === "none" ? undefined : "url(#arrowhead)"}
         className={`transition-all duration-150 ${
-          edge.animated ? "stroke-dasharray-[8,4] animate-[flowLine_2s_linear_infinite]" : ""
-        } ${isSelected ? "stroke-white filter drop-shadow-[0_0_8px_rgba(255,255,255,0.7)]" : "group-hover:stroke-indigo-300"}`}
+          edge.animated !== false ? "animate-[flowLine_2s_linear_infinite]" : ""
+        } ${isSelected ? "stroke-orange-600 filter drop-shadow-[0_0_8px_rgba(234,88,12,0.55)]" : "group-hover:stroke-orange-500"}`}
       />
+
+      {/* Animated Energy Particle along Edge */}
+      <circle r={isSelected ? "3.5" : "2.5"} fill={isSelected ? "#ea580c" : strokeColor} opacity="0.9">
+        <animateMotion dur="2.6s" repeatCount="indefinite" path={pathD} />
+      </circle>
 
       {/* Edge Midpoint Label Pill */}
       {edge.label && (
@@ -108,8 +113,8 @@ export default function DiagramEdgeView({
             <div
               className={`px-2 py-0.5 rounded-full text-[10px] font-mono tracking-tight border backdrop-blur-md transition-all shadow-md flex items-center gap-1 ${
                 isSelected
-                  ? "bg-indigo-950/90 border-white text-white"
-                  : "bg-[#141210]/90 border-[#292524] text-[#a6a09b] group-hover:text-white group-hover:border-indigo-500/50"
+                  ? "bg-orange-500 border-orange-600 text-white"
+                  : "bg-white/95 border-orange-200 text-[#57534e] group-hover:text-orange-700 group-hover:border-orange-400"
               }`}
             >
               <span>{edge.label}</span>

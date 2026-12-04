@@ -61,7 +61,7 @@ export default function Home() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0b0d14] text-[#eef0f5] selection:bg-[#38bdf8]/20 selection:text-white">
+    <main className="min-h-screen bg-white-orange-mix text-[#1c1917] selection:bg-orange-500/20 selection:text-[#1c1917]">
       {/* 1. Strand-Inspired Architectural Navigation */}
       <Navbar onOpenDemo={() => setDemoModalOpen(true)} />
 

@@ -45,6 +45,7 @@ export default function DiagramStudioWorkspace() {
   const [toolMode, setToolMode] = useState<"select" | "pan" | "connect">("select");
   const [zoom, setZoom] = useState(1);
   const [snapToGrid, setSnapToGrid] = useState(true);
+  const [is3DView, setIs3DView] = useState(true);
   const [selectedNodeIds, setSelectedNodeIds] = useState<string[]>([]);
   const [selectedEdgeId, setSelectedEdgeId] = useState<string | null>(null);
 
@@ -223,7 +224,7 @@ export default function DiagramStudioWorkspace() {
   };
 
   return (
-    <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col bg-[#0c0a09] text-[#fafaf9]">
+    <div className="relative w-full min-h-[calc(100vh-64px)] flex flex-col bg-white-orange-mix text-[#1c1917]">
       {viewMode === "dashboard" ? (
         <DiagramDashboard
           recentDiagrams={diagrams}
@@ -244,17 +245,17 @@ export default function DiagramStudioWorkspace() {
         activeDiagram && (
           <div className="relative flex-1 flex flex-col h-full overflow-hidden">
             {/* Top Workspace Bar */}
-            <div className="h-14 px-4 border-b border-[#292524] bg-[#141210]/95 backdrop-blur-xl flex items-center justify-between z-30">
+            <div className="h-14 px-4 border-b border-orange-200/80 bg-white/95 backdrop-blur-xl flex items-center justify-between z-30">
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setViewMode("dashboard")}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1f1c19] transition-colors"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50 transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   <span className="hidden sm:inline">Dashboard</span>
                 </button>
 
-                <div className="h-4 w-px bg-[#292524]" />
+                <div className="h-4 w-px bg-orange-200" />
 
                 {/* Editable Document Title */}
                 <input
@@ -266,24 +267,24 @@ export default function DiagramStudioWorkspace() {
                       false
                     )
                   }
-                  className="bg-transparent text-sm font-semibold text-[#fafaf9] hover:bg-white/5 focus:bg-[#0c0a09] border border-transparent focus:border-indigo-500 rounded-lg px-2 py-1 max-w-[280px] sm:max-w-md focus:outline-none"
+                  className="bg-transparent text-sm font-semibold text-[#1c1917] hover:bg-orange-50 focus:bg-white border border-transparent focus:border-orange-400 rounded-lg px-2 py-1 max-w-[280px] sm:max-w-md focus:outline-none"
                 />
 
-                <span className="hidden md:inline text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+                <span className="hidden md:inline text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
                   {activeDiagram.diagramType}
                 </span>
               </div>
 
               {/* Status pill & Save confirmation */}
               <div className="flex items-center gap-3 text-xs">
-                <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400">
+                <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-700">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Auto-saved</span>
                 </div>
 
                 <button
                   onClick={() => setIsExportOpen(true)}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 transition-all"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-semibold shadow-lg shadow-orange-500/25 transition-all"
                 >
                   <Share2 className="w-3.5 h-3.5" />
                   <span>Export</span>
@@ -318,6 +319,8 @@ export default function DiagramStudioWorkspace() {
               onAddNode={handleAddNode}
               snapToGrid={snapToGrid}
               onToggleSnap={() => setSnapToGrid(!snapToGrid)}
+              is3DView={is3DView}
+              onToggle3DView={() => setIs3DView((prev) => !prev)}
             />
 
             {/* Main Interactive Canvas */}
@@ -336,6 +339,7 @@ export default function DiagramStudioWorkspace() {
                 onCommitHistory={(msg) => commitDiagramVersion(activeDiagram, msg)}
                 simulationSourceId={simulationSourceId}
                 impactedNodeIds={impactedNodeIds}
+                is3DView={is3DView}
               />
             </div>
 

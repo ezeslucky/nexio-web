@@ -14,25 +14,25 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#0c0a09] text-[#fafaf9] flex flex-col justify-between">
+    <div className="min-h-screen bg-white-orange-mix text-[#1c1917] flex flex-col justify-between">
       <Navbar />
 
       <main className="flex-1 pt-28 pb-20 strand-container max-w-4xl">
         <div className="mb-10">
-          <div className="text-xs font-mono tracking-widest text-indigo-400 uppercase font-semibold mb-2">
+          <div className="text-xs font-mono tracking-widest text-orange-600 uppercase font-semibold mb-2">
             COMPANY &amp; MISSION
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#fafaf9] mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1c1917] mb-4">
             About Nexio
           </h1>
-          <p className="text-base text-[#a6a09b] leading-relaxed">
+          <p className="text-base text-[#57534e] leading-relaxed">
             We believe productivity tools should liberate thought, not fragment it across dozens of browser tabs and SaaS subscriptions.
           </p>
         </div>
 
-        <div className="space-y-8 text-sm text-[#a6a09b] leading-relaxed">
-          <div className="p-6 rounded-2xl bg-[#141210] border border-[#292524]">
-            <h2 className="text-xl font-bold text-[#fafaf9] mb-3">Our Vision</h2>
+        <div className="space-y-8 text-sm text-[#57534e] leading-relaxed">
+          <div className="p-6 rounded-2xl bg-white border border-orange-200/80 surface-3d">
+            <h2 className="text-xl font-bold text-[#1c1917] mb-3">Our Vision</h2>
             <p className="mb-3">
               Modern knowledge work is trapped between isolated silos: structured text in Notion, diagrams in Miro, relational data in Airtable, and automations in n8n. Switching between them breaks deep focus and introduces massive friction.
             </p>
@@ -41,8 +41,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#141210] border border-[#292524]">
-            <h2 className="text-xl font-bold text-[#fafaf9] mb-3">Open Source &amp; User Sovereignty</h2>
+          <div className="p-6 rounded-2xl bg-white border border-orange-200/80 surface-3d">
+            <h2 className="text-xl font-bold text-[#1c1917] mb-3">Open Source &amp; User Sovereignty</h2>
             <p className="mb-3">
               Your thoughts and intellectual property should belong to you forever. Nexio is 100% open-source under the Apache 2.0 license.
             </p>
@@ -51,8 +51,8 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-[#141210] border border-[#292524]">
-            <h2 className="text-xl font-bold text-[#fafaf9] mb-3">Built for Builders</h2>
+          <div className="p-6 rounded-2xl bg-white border border-orange-200/80 surface-3d">
+            <h2 className="text-xl font-bold text-[#1c1917] mb-3">Built for Builders</h2>
             <p>
               Created by developers for engineering teams, architects, researchers, and creators. We build in public on GitHub and welcome contributions from around the world.
             </p>

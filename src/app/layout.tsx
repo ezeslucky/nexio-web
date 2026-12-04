@@ -6,7 +6,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   minimumScale: 1,
   maximumScale: 5,
-  themeColor: "#0c0a09",
+  themeColor: "#fff7ed",
 };
 
 export const metadata: Metadata = {
@@ -164,7 +164,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -177,7 +177,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-[#0c0a09] text-[#fafaf9] selection:bg-indigo-600/40 selection:text-white antialiased">
+      <body className="min-h-screen bg-white-orange-mix text-[#1c1917] selection:bg-orange-500/20 selection:text-[#1c1917] antialiased">
         {children}
       </body>
     </html>

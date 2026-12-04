@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
   Github,
@@ -41,12 +42,16 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full px-2.5 sm:px-6 md:px-8 pt-2.5 sm:pt-3">
-      <div
-        className={`w-full max-w-[1360px] rounded-xl border transition-colors duration-200 ${
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center w-full px-2.5 sm:px-6 md:px-8 pt-2.5 sm:pt-3 perspective-1200">
+      <motion.div
+        initial={{ opacity: 0, y: -14, rotateX: -10 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        className={`w-full max-w-[1360px] rounded-xl border transition-all duration-300 surface-3d ${
           scrolled
-            ? "bg-[#07080d]/95 border-white/[0.08] shadow-lg backdrop-blur-md"
-            : "bg-[#07080d]/80 border-white/[0.08] backdrop-blur-sm"
+            ? "bg-white/95 border-orange-200/80 shadow-[0_20px_50px_-12px_rgba(194,65,12,0.16)] backdrop-blur-md"
+            : "bg-white/80 border-orange-200/60 backdrop-blur-sm"
         }`}
       >
         <div className="flex items-center justify-between h-14 px-3 sm:px-6">
@@ -68,33 +73,41 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#57534e] hover:text-[#1c1917] rounded-lg transition-colors"
                 aria-expanded={activeDropdown === "product"}
               >
                 Product
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === "product" ? "rotate-180 text-indigo-400" : ""
+                    activeDropdown === "product" ? "rotate-180 text-orange-600" : ""
                   }`}
                 />
               </button>
 
-              {activeDropdown === "product" && (
-                <div className="absolute top-full left-0 w-80 pt-2 -translate-x-10">
-                  <div className="p-3 bg-[#141210] border border-[#292524] rounded-xl shadow-2xl backdrop-blur-xl grid gap-1">
+              <AnimatePresence>
+                {activeDropdown === "product" && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, rotateX: -14, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, rotateX: -10, scale: 0.97 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformPerspective: 1000, transformOrigin: "top center" }}
+                    className="absolute top-full left-0 w-80 pt-2 -translate-x-10"
+                  >
+                    <div className="p-3 bg-white/95 border border-orange-200/80 rounded-xl shadow-[0_24px_60px_-10px_rgba(194,65,12,0.18)] surface-3d backdrop-blur-xl grid gap-1">
                     <Link
                       href="#canvas"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 group-hover:bg-indigo-500/20">
+                      <div className="p-2 rounded-md bg-orange-500/10 border border-orange-500/20 text-orange-600 group-hover:bg-orange-500/20">
                         <Layout className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-indigo-300 flex items-center gap-1.5">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-orange-600 flex items-center gap-1.5">
                           Infinite Canvas
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Edgeless spatial workspace for notes, sketches & diagrams
                         </p>
                       </div>
@@ -102,17 +115,17 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
                     <Link
                       href="#ai"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-violet-500/10 border border-violet-500/20 text-violet-400 group-hover:bg-violet-500/20">
+                      <div className="p-2 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-600 group-hover:bg-amber-500/20">
                         <Cpu className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-violet-300">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-orange-600">
                           AI Workspace Partner
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Multimodal intelligence directly connected to ideas
                         </p>
                       </div>
@@ -120,17 +133,17 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
                     <Link
                       href="#workflows"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500/20">
+                      <div className="p-2 rounded-md bg-orange-500/10 border border-orange-500/20 text-orange-600 group-hover:bg-orange-500/20">
                         <Layers className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-cyan-300">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-orange-600">
                           Visual AI Workflows
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Node-based automation pipelines with live execution
                         </p>
                       </div>
@@ -138,64 +151,65 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
                     <Link
                       href="#connected"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 group-hover:bg-amber-500/20">
+                      <div className="p-2 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-600 group-hover:bg-amber-500/20">
                         <Database className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-amber-300">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-orange-600">
                           Connected Knowledge Base
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Multi-view relational tables, wikis & documents
                         </p>
                       </div>
                     </Link>
                     <Link
                       href="/diagram-studio"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group border border-indigo-500/30 bg-indigo-500/10"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-100/70 transition-colors group border border-orange-300/60 bg-orange-50/80"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 group-hover:bg-indigo-500/25">
+                      <div className="p-2 rounded-md bg-orange-500/15 border border-orange-500/30 text-orange-600 group-hover:bg-orange-500/25">
                         <Sparkles className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-indigo-300 flex items-center gap-1.5">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-orange-700 flex items-center gap-1.5">
                           <span>AI Diagram Studio</span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-indigo-500/25 text-indigo-300 font-semibold">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-orange-500/15 text-orange-700 font-semibold">
                             NEW WORKSPACE
                           </span>
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Eraser-inspired architecture, Diagram as Code &amp; AI
                         </p>
                       </div>
                     </Link>
                     <Link
                       href="/logging-sentinel"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group border border-amber-500/20 bg-amber-500/5"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-amber-50 transition-colors group border border-amber-300/50 bg-amber-50/60"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 group-hover:bg-amber-500/20">
+                      <div className="p-2 rounded-md bg-amber-500/15 border border-amber-500/25 text-amber-600 group-hover:bg-amber-500/25">
                         <Sparkles className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-amber-300 flex items-center gap-1.5">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-amber-700 flex items-center gap-1.5">
                           <span>AI Logging Sentinel</span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-semibold">
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-700 font-semibold">
                             NEW
                           </span>
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           AST repo scanner detecting missing logs &amp; generating patches
                         </p>
                       </div>
                     </Link>
-                  </div>
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Features Dropdown */}
@@ -205,33 +219,41 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <button
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#57534e] hover:text-[#1c1917] rounded-lg transition-colors"
                 aria-expanded={activeDropdown === "features"}
               >
                 Features
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                    activeDropdown === "features" ? "rotate-180 text-indigo-400" : ""
+                    activeDropdown === "features" ? "rotate-180 text-orange-600" : ""
                   }`}
                 />
               </button>
 
-              {activeDropdown === "features" && (
-                <div className="absolute top-full left-0 w-80 pt-2 -translate-x-14">
-                  <div className="p-3 bg-[#141210] border border-[#292524] rounded-xl shadow-2xl backdrop-blur-xl grid gap-1">
+              <AnimatePresence>
+                {activeDropdown === "features" && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -8, rotateX: -14, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, rotateX: -10, scale: 0.97 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    style={{ transformPerspective: 1000, transformOrigin: "top center" }}
+                    className="absolute top-full left-0 w-80 pt-2 -translate-x-14"
+                  >
+                    <div className="p-3 bg-white/95 border border-orange-200/80 rounded-xl shadow-[0_24px_60px_-10px_rgba(194,65,12,0.18)] surface-3d backdrop-blur-xl grid gap-1">
                     <Link
                       href="#local-first"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/20">
+                      <div className="p-2 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 group-hover:bg-emerald-500/20">
                         <HardDrive className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-emerald-300">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-emerald-700">
                           Local-First & Offline
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Zero-latency SQLite engine with complete privacy
                         </p>
                       </div>
@@ -239,17 +261,17 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
                     <Link
                       href="#local-first"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-blue-500/10 border border-blue-500/20 text-blue-400 group-hover:bg-blue-500/20">
+                      <div className="p-2 rounded-md bg-orange-500/10 border border-orange-500/20 text-orange-600 group-hover:bg-orange-500/20">
                         <Users className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-blue-300">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-orange-600">
                           Multiplayer CRDT Sync
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Conflict-free real-time team collaboration
                         </p>
                       </div>
@@ -257,50 +279,51 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
                     <Link
                       href="#open-source"
-                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-[#1f1c19] transition-colors group"
+                      className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-orange-50 transition-colors group"
                       onClick={() => setActiveDropdown(null)}
                     >
-                      <div className="p-2 rounded-md bg-rose-500/10 border border-rose-500/20 text-rose-400 group-hover:bg-rose-500/20">
+                      <div className="p-2 rounded-md bg-rose-500/10 border border-rose-500/20 text-rose-600 group-hover:bg-rose-500/20">
                         <ShieldCheck className="w-4 h-4" />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[#fafaf9] group-hover:text-rose-300">
+                        <div className="text-sm font-medium text-[#1c1917] group-hover:text-rose-700">
                           Self-Hosting & Plugins
                         </div>
-                        <p className="text-xs text-[#a6a09b] line-clamp-1">
+                        <p className="text-xs text-[#57534e] line-clamp-1">
                           Run on Docker with custom blocks and extensions
                         </p>
                       </div>
                     </Link>
-                  </div>
-                </div>
-              )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             <Link
               href="#workflows"
-              className="px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
+              className="px-3 py-1.5 text-sm font-medium text-[#57534e] hover:text-[#1c1917] rounded-lg transition-colors"
             >
               Workflows
             </Link>
 
             <Link
               href="#templates"
-              className="px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
+              className="px-3 py-1.5 text-sm font-medium text-[#57534e] hover:text-[#1c1917] rounded-lg transition-colors"
             >
               Templates
             </Link>
 
             <Link
               href="#open-source"
-              className="px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
+              className="px-3 py-1.5 text-sm font-medium text-[#57534e] hover:text-[#1c1917] rounded-lg transition-colors"
             >
               Open Source
             </Link>
 
             <Link
               href="/docs"
-              className="px-3 py-1.5 text-sm font-medium text-[#a6a09b] hover:text-[#fafaf9] rounded-lg transition-colors"
+              className="px-3 py-1.5 text-sm font-medium text-[#57534e] hover:text-[#1c1917] rounded-lg transition-colors"
             >
               Documentation
             </Link>
@@ -313,12 +336,12 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               href="https://github.com/ezeslucky/nexio"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#11141c] hover:bg-[#1a1e28] border border-white/[0.08] text-xs font-medium text-[#eef0f5] transition-colors group"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#fff7ed] hover:bg-orange-100/80 border border-orange-200/80 text-xs font-medium text-[#1c1917] transition-colors group"
             >
-              <Github className="w-3.5 h-3.5 text-[#7a8296] group-hover:text-[#eef0f5]" />
-              <span className="text-[#a3a9b8]">Star</span>
-              <span className="w-px h-3 bg-white/[0.08]" />
-              <span className="font-mono text-[#38bdf8] font-medium tabular-nums">{formattedStars}</span>
+              <Github className="w-3.5 h-3.5 text-[#78716c] group-hover:text-[#1c1917]" />
+              <span className="text-[#57534e]">Star</span>
+              <span className="w-px h-3 bg-orange-200" />
+              <span className="font-mono text-orange-600 font-medium tabular-nums">{formattedStars}</span>
             </a>
 
             {/* Primary CTA */}
@@ -326,7 +349,7 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               href="https://app.technexio.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-[#0b0d14] bg-[#eef0f5] hover:bg-white transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-md shadow-orange-500/20 transition-all"
             >
               <span>Get Started</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -339,13 +362,13 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
               href="https://app.technexio.me"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2.5 py-1 text-xs font-semibold text-white bg-indigo-600 rounded-md"
+              className="px-2.5 py-1 text-xs font-semibold text-white bg-orange-500 rounded-md"
             >
               Get Started
             </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-lg text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#1a1816] focus:outline-none"
+              className="p-1.5 rounded-lg text-[#57534e] hover:text-[#1c1917] hover:bg-orange-50 focus:outline-none"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -355,63 +378,63 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="sm:hidden border-t border-[#292524] px-4 py-4 space-y-2 bg-[#0e0d0c] rounded-b-2xl">
+          <div className="sm:hidden border-t border-orange-200/70 px-4 py-4 space-y-2 bg-[#fffaf5] rounded-b-2xl">
             <Link
               href="#canvas"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm text-[#fafaf9] rounded-lg hover:bg-[#1c1917]"
+              className="block px-3 py-2 text-sm text-[#1c1917] rounded-lg hover:bg-orange-100/60"
             >
               Infinite Canvas
             </Link>
             <Link
               href="#workflows"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm text-[#fafaf9] rounded-lg hover:bg-[#1c1917]"
+              className="block px-3 py-2 text-sm text-[#1c1917] rounded-lg hover:bg-orange-100/60"
             >
               AI Workflow Studio
             </Link>
             <Link
               href="#ai"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm text-[#fafaf9] rounded-lg hover:bg-[#1c1917]"
+              className="block px-3 py-2 text-sm text-[#1c1917] rounded-lg hover:bg-orange-100/60"
             >
               Workspace AI
             </Link>
             <Link
               href="#templates"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm text-[#fafaf9] rounded-lg hover:bg-[#1c1917]"
+              className="block px-3 py-2 text-sm text-[#1c1917] rounded-lg hover:bg-orange-100/60"
             >
               Templates
             </Link>
             <Link
               href="#local-first"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm text-[#fafaf9] rounded-lg hover:bg-[#1c1917]"
+              className="block px-3 py-2 text-sm text-[#1c1917] rounded-lg hover:bg-orange-100/60"
             >
               Local-First Data
             </Link>
             <Link
               href="#open-source"
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-sm text-[#fafaf9] rounded-lg hover:bg-[#1c1917]"
+              className="block px-3 py-2 text-sm text-[#1c1917] rounded-lg hover:bg-orange-100/60"
             >
               Open Source & GitHub
             </Link>
 
-            <div className="pt-3 border-t border-[#292524] flex flex-col gap-2">
+            <div className="pt-3 border-t border-orange-200/70 flex flex-col gap-2">
               <a
                 href="https://github.com/ezeslucky/nexio"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2 px-3 rounded-lg bg-[#181614] border border-[#292524] text-xs font-medium text-[#fafaf9] flex items-center justify-between"
+                className="w-full py-2 px-3 rounded-lg bg-white border border-orange-200 text-xs font-medium text-[#1c1917] flex items-center justify-between"
               >
                 <div className="flex items-center gap-2">
-                  <Github className="w-3.5 h-3.5 text-[#a6a09b]" />
+                  <Github className="w-3.5 h-3.5 text-[#57534e]" />
                   <span>Star on GitHub</span>
                 </div>
-                <span className="font-mono text-indigo-400 font-semibold">★ {formattedStars}</span>
+                <span className="font-mono text-orange-600 font-semibold">★ {formattedStars}</span>
               </a>
 
               <a
@@ -419,7 +442,7 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 text-center text-xs font-semibold text-white bg-indigo-600 rounded-lg flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 text-center text-xs font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 rounded-lg flex items-center justify-center gap-1.5"
               >
                 <span>Get Started with Nexio</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -427,7 +450,7 @@ export default function Navbar({ onOpenDemo }: NavbarProps) {
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
     </header>
   );
 }

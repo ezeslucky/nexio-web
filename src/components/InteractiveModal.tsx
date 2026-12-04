@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion } from "framer-motion";
 import {
   X,
   Copy,
@@ -71,22 +72,26 @@ export default function InteractiveModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div
-        className="relative w-full max-w-xl rounded-2xl bg-[#141210] border border-[#292524] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/45 backdrop-blur-md perspective-1200">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, rotateX: 12, y: 20 }}
+        animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
+        className="relative w-full max-w-xl rounded-2xl bg-white border border-orange-200 shadow-[0_32px_90px_rgba(194,65,12,0.22)] surface-3d overflow-hidden"
         role="dialog"
         aria-modal="true"
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-5 border-b border-[#292524] bg-[#161412]">
+        <div className="flex items-center justify-between p-5 border-b border-orange-200/70 bg-[#fff7ed]">
           <div className="flex items-center gap-2">
             <NexioLogo size="sm" />
-            <span className="text-xs font-mono text-[#a6a09b]">/ Quickstart</span>
+            <span className="text-xs font-mono text-[#57534e]">/ Quickstart</span>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#a6a09b] hover:text-[#fafaf9] hover:bg-[#201d1a] transition-colors"
+            className="p-1.5 rounded-lg text-[#78716c] hover:text-[#1c1917] hover:bg-orange-100 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -94,13 +99,13 @@ export default function InteractiveModal({
         </div>
 
         {/* Option Tabs */}
-        <div className="grid grid-cols-3 border-b border-[#292524] bg-[#0c0a09] text-xs font-medium">
+        <div className="grid grid-cols-3 border-b border-orange-200/70 bg-[#fffaf5] text-xs font-medium">
           <button
             onClick={() => setActiveTab("cloud")}
             className={`py-3 flex items-center justify-center gap-1.5 border-b-2 transition-all ${
               activeTab === "cloud"
-                ? "border-indigo-500 text-indigo-400 bg-[#141210]"
-                : "border-transparent text-[#a6a09b] hover:text-[#fafaf9]"
+                ? "border-orange-500 text-orange-600 bg-white"
+                : "border-transparent text-[#78716c] hover:text-[#1c1917]"
             }`}
           >
             <Cloud className="w-3.5 h-3.5" />
@@ -111,8 +116,8 @@ export default function InteractiveModal({
             onClick={() => setActiveTab("docker")}
             className={`py-3 flex items-center justify-center gap-1.5 border-b-2 transition-all ${
               activeTab === "docker"
-                ? "border-indigo-500 text-indigo-400 bg-[#141210]"
-                : "border-transparent text-[#a6a09b] hover:text-[#fafaf9]"
+                ? "border-orange-500 text-orange-600 bg-white"
+                : "border-transparent text-[#78716c] hover:text-[#1c1917]"
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
@@ -123,8 +128,8 @@ export default function InteractiveModal({
             onClick={() => setActiveTab("demo")}
             className={`py-3 flex items-center justify-center gap-1.5 border-b-2 transition-all ${
               activeTab === "demo"
-                ? "border-indigo-500 text-indigo-400 bg-[#141210]"
-                : "border-transparent text-[#a6a09b] hover:text-[#fafaf9]"
+                ? "border-orange-500 text-orange-600 bg-white"
+                : "border-transparent text-[#78716c] hover:text-[#1c1917]"
             }`}
           >
             <Calendar className="w-3.5 h-3.5" />
@@ -137,29 +142,29 @@ export default function InteractiveModal({
           {activeTab === "cloud" && (
             <div className="space-y-4">
               <div className="text-center space-y-2">
-                <div className="inline-flex p-3 rounded-full bg-indigo-500/10 text-indigo-400 mb-1">
+                <div className="inline-flex p-3 rounded-full bg-orange-500/10 text-orange-600 mb-1">
                   <Sparkles className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-[#fafaf9]">
+                <h3 className="text-lg font-bold text-[#1c1917]">
                   Instant Interactive Sandbox
                 </h3>
-                <p className="text-xs text-[#a6a09b] max-w-sm mx-auto leading-relaxed">
+                <p className="text-xs text-[#57534e] max-w-sm mx-auto leading-relaxed">
                   Experience Nexio&apos;s infinite canvas, AI partner, and visual workflow studio with pre-loaded sample templates. Zero signup required.
                 </p>
               </div>
 
               {sandboxLaunched ? (
-                <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-2">
-                  <div className="flex items-center justify-center gap-2 text-emerald-400 font-semibold text-sm">
+                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+                  <div className="flex items-center justify-center gap-2 text-emerald-700 font-semibold text-sm">
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Sandbox Session Ready</span>
                   </div>
-                  <p className="text-xs text-[#a6a09b]">
+                  <p className="text-xs text-[#57534e]">
                     Your local-first session is running on this page! Feel free to interact with any canvas block or test the workflow execution in Section E.
                   </p>
                   <button
                     onClick={onClose}
-                    className="mt-2 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-500 transition-colors"
+                    className="mt-2 px-4 py-2 text-xs font-semibold text-white bg-orange-500 rounded-lg hover:bg-orange-600 transition-colors"
                   >
                     Start Exploring Now
                   </button>
@@ -170,7 +175,7 @@ export default function InteractiveModal({
                     href="https://app.technexio.me"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all active:scale-98"
+                    className="w-full py-3 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 transition-all active:scale-98"
                   >
                     <span>Launch Web App (app.technexio.me)</span>
                     <ArrowRight className="w-4 h-4" />
@@ -178,7 +183,7 @@ export default function InteractiveModal({
 
                   <button
                     onClick={handleLaunchSandbox}
-                    className="w-full py-2.5 rounded-xl text-xs font-medium text-[#a6a09b] hover:text-[#fafaf9] bg-[#141210] hover:bg-[#1a1816] border border-[#292524] flex items-center justify-center gap-2 transition-all"
+                    className="w-full py-2.5 rounded-xl text-xs font-medium text-[#57534e] hover:text-[#1c1917] bg-[#fff7ed] hover:bg-orange-100/70 border border-orange-200 flex items-center justify-center gap-2 transition-all"
                   >
                     <span>Or Explore In-Page Sandbox</span>
                   </button>
@@ -193,22 +198,22 @@ export default function InteractiveModal({
           {activeTab === "docker" && (
             <div className="space-y-4">
               <div>
-                <h3 className="text-base font-bold text-[#fafaf9] mb-1">
+                <h3 className="text-base font-bold text-[#1c1917] mb-1">
                   Run Nexio on your machine
                 </h3>
-                <p className="text-xs text-[#a6a09b]">
+                <p className="text-xs text-[#57534e]">
                   Pull the official Docker image and launch a private instance with local SQLite storage.
                 </p>
               </div>
 
               {/* 1. Docker Pull Command */}
               <div className="space-y-1">
-                <div className="text-[11px] font-mono text-[#a6a09b]">1. Pull Docker image:</div>
-                <div className="p-3 rounded-xl bg-[#0c0a09] border border-[#292524] flex items-center justify-between gap-3 font-mono text-xs text-cyan-300">
+                <div className="text-[11px] font-mono text-[#57534e]">1. Pull Docker image:</div>
+                <div className="p-3 rounded-xl bg-[#1c1917] border border-orange-950/20 flex items-center justify-between gap-3 font-mono text-xs text-amber-300">
                   <span className="truncate">{dockerPullCommand}</span>
                   <button
                     onClick={() => handleCopy(dockerPullCommand, "pull")}
-                    className="p-1.5 rounded-lg bg-[#1a1715] hover:bg-[#25221f] text-[#a6a09b] hover:text-[#fafaf9] transition-colors flex-shrink-0"
+                    className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white transition-colors flex-shrink-0"
                     title="Copy pull command"
                   >
                     {copiedType === "pull" ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -218,12 +223,12 @@ export default function InteractiveModal({
 
               {/* 2. Docker Run Command */}
               <div className="space-y-1">
-                <div className="text-[11px] font-mono text-[#a6a09b]">2. Run local container:</div>
-                <div className="p-3 rounded-xl bg-[#0c0a09] border border-[#292524] flex items-center justify-between gap-3 font-mono text-xs text-indigo-300">
+                <div className="text-[11px] font-mono text-[#57534e]">2. Run local container:</div>
+                <div className="p-3 rounded-xl bg-[#1c1917] border border-orange-950/20 flex items-center justify-between gap-3 font-mono text-xs text-orange-300">
                   <span className="truncate">{dockerRunCommand}</span>
                   <button
                     onClick={() => handleCopy(dockerRunCommand, "run")}
-                    className="p-1.5 rounded-lg bg-[#1a1715] hover:bg-[#25221f] text-[#a6a09b] hover:text-[#fafaf9] transition-colors flex-shrink-0"
+                    className="p-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-300 hover:text-white transition-colors flex-shrink-0"
                     title="Copy run command"
                   >
                     {copiedType === "run" ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
@@ -231,11 +236,11 @@ export default function InteractiveModal({
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#181614] border border-[#292524] space-y-1.5 text-xs text-[#a6a09b]">
-                <div className="font-semibold text-[#fafaf9]">Prerequisites:</div>
+              <div className="p-3 rounded-xl bg-[#fff7ed] border border-orange-200 space-y-1.5 text-xs text-[#57534e]">
+                <div className="font-semibold text-[#1c1917]">Prerequisites:</div>
                 <div>• Docker 20.10+ or Podman installed</div>
                 <div>• Port 8080 open locally</div>
-                <div>• Data persists automatically in <code className="text-indigo-400">~/.nexio</code></div>
+                <div>• Data persists automatically in <code className="text-orange-600">~/.nexio</code></div>
               </div>
             </div>
           )}
@@ -243,15 +248,15 @@ export default function InteractiveModal({
           {activeTab === "demo" && (
             <div>
               {demoSubmitted ? (
-                <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center space-y-2">
-                  <CheckCircle2 className="w-6 h-6 text-emerald-400 mx-auto" />
-                  <h4 className="text-sm font-bold text-[#fafaf9]">Request Received</h4>
-                  <p className="text-xs text-[#a6a09b]">
+                <div className="p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-2">
+                  <CheckCircle2 className="w-6 h-6 text-emerald-600 mx-auto" />
+                  <h4 className="text-sm font-bold text-[#1c1917]">Request Received</h4>
+                  <p className="text-xs text-[#57534e]">
                     Our solutions engineering team will reach out to schedule your 15-minute deployment briefing.
                   </p>
                   <button
                     onClick={onClose}
-                    className="mt-2 px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-500"
+                    className="mt-2 px-4 py-1.5 text-xs font-semibold text-white bg-orange-500 rounded-lg hover:bg-orange-600"
                   >
                     Close
                   </button>
@@ -259,7 +264,7 @@ export default function InteractiveModal({
               ) : (
                 <form onSubmit={handleDemoSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#a6a09b] mb-1">
+                    <label className="block text-xs font-medium text-[#57534e] mb-1">
                       Your Name
                     </label>
                     <input
@@ -268,12 +273,12 @@ export default function InteractiveModal({
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Alex Miller"
-                      className="w-full px-3 py-2 rounded-xl bg-[#0c0a09] border border-[#292524] text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[#fffaf5] border border-orange-200 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#a6a09b] mb-1">
+                    <label className="block text-xs font-medium text-[#57534e] mb-1">
                       Work Email
                     </label>
                     <input
@@ -282,18 +287,18 @@ export default function InteractiveModal({
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="alex@company.com"
-                      className="w-full px-3 py-2 rounded-xl bg-[#0c0a09] border border-[#292524] text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[#fffaf5] border border-orange-200 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#a6a09b] mb-1">
+                    <label className="block text-xs font-medium text-[#57534e] mb-1">
                       Team Size
                     </label>
                     <select
                       value={formData.teamSize}
                       onChange={(e) => setFormData({ ...formData, teamSize: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl bg-[#0c0a09] border border-[#292524] text-xs text-[#fafaf9] focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2 rounded-xl bg-[#fffaf5] border border-orange-200 text-xs text-[#1c1917] focus:outline-none focus:border-orange-500"
                     >
                       <option value="1-10">1 - 10 people</option>
                       <option value="10-50">10 - 50 people</option>
@@ -304,7 +309,7 @@ export default function InteractiveModal({
 
                   <button
                     type="submit"
-                    className="w-full mt-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors flex items-center justify-center gap-1.5"
+                    className="w-full mt-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 transition-colors flex items-center justify-center gap-1.5 shadow-md"
                   >
                     <span>Request Technical Walkthrough</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -314,7 +319,7 @@ export default function InteractiveModal({
             </div>
           )}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
